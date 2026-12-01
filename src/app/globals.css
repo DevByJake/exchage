@@ -1,26 +1,239 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------
+   Design tokens: MASTER.md §2. Never hard-code colours in components.
+   ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5f5f5;
+  --surface: #ffffff;
+  --surface-muted: #eeeeee;
+  --surface-dark: #171717;
+  --surface-inverse: #171717;
+  --text: #171717;
+  --text-secondary: #737373;
+  --text-tertiary: #a3a3a3;
+  --border: #e5e5e5;
+  --border-strong: #c5c5c5;
+  --primary: #171717;
+  --on-primary: #ffffff;
+  --brand: #1a40ff;
+  --brand-soft: #e8ecff;
+  --success: #16a36a;
+  --success-text: #12804f;
+  --success-soft: #ddf5ea;
+  --warning: #f59e0b;
+  --danger: #e5484d;
+  --scrim: rgba(0, 0, 0, 0.45);
+}
+
+.dark {
+  --background: #0a0a0a;
+  --surface: #141414;
+  --surface-muted: #1f1f1f;
+  --surface-dark: #171717;
+  --surface-inverse: #f5f5f5;
+  --text: #f5f5f5;
+  --text-secondary: #a3a3a3;
+  --text-tertiary: #737373;
+  --border: #262626;
+  --border-strong: #404040;
+  --primary: #f5f5f5;
+  --on-primary: #171717;
+  --brand: #5470ff;
+  --brand-soft: #151c3d;
+  --success: #2fc191;
+  --success-text: #4adba9;
+  --success-soft: #0f2e22;
+  --warning: #f59e0b;
+  --danger: #f2555a;
+  --scrim: rgba(0, 0, 0, 0.6);
+}
+
+/* shadcn variable mapping (MASTER.md §2) */
+:root,
+.dark {
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary-foreground: var(--on-primary);
+  --secondary: var(--surface-muted);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface-muted);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--surface-muted);
+  --accent-foreground: var(--text);
+  --destructive: var(--danger);
+  --input: var(--border);
+  --ring: var(--brand);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-on-primary: var(--on-primary);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-success: var(--success);
+  --color-success-text: var(--success-text);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-scrim: var(--scrim);
+
+  /* shadcn aliases */
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 12px;
+  --radius-card: 16px;
+  --radius-xl: 24px;
+
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ------------------------------------------------------------------
+   Type scale (MASTER.md §2 Typography): use text-<variant>.
+   Keep this list in sync with cn() in src/lib/utils.ts.
+   ------------------------------------------------------------------ */
+@theme {
+  --text-hero: clamp(48px, 8vw, 112px);
+  --text-hero--line-height: 0.98;
+  --text-hero--font-weight: 700;
+  --text-hero--letter-spacing: -0.055em;
+
+  --text-display: clamp(34px, 4.6vw, 64px);
+  --text-display--line-height: 1.02;
+  --text-display--font-weight: 700;
+  --text-display--letter-spacing: -0.04em;
+
+  --text-headline: clamp(26px, 2.9vw, 42px);
+  --text-headline--line-height: 1.15;
+  --text-headline--font-weight: 700;
+  --text-headline--letter-spacing: -0.035em;
+
+  --text-title1: 28px;
+  --text-title1--line-height: 34px;
+  --text-title1--font-weight: 700;
+  --text-title1--letter-spacing: -0.03em;
+
+  --text-title2: 22px;
+  --text-title2--line-height: 28px;
+  --text-title2--font-weight: 700;
+  --text-title2--letter-spacing: -0.02em;
+
+  --text-title3: 18px;
+  --text-title3--line-height: 24px;
+  --text-title3--font-weight: 700;
+  --text-title3--letter-spacing: -0.015em;
+
+  --text-body: 16px;
+  --text-body--line-height: 1.65;
+  --text-body--font-weight: 400;
+  --text-body--letter-spacing: -0.005em;
+
+  --text-body-strong: 16px;
+  --text-body-strong--line-height: 1.5;
+  --text-body-strong--font-weight: 600;
+  --text-body-strong--letter-spacing: -0.01em;
+
+  --text-callout: 15px;
+  --text-callout--line-height: 1.5;
+  --text-callout--font-weight: 600;
+  --text-callout--letter-spacing: -0.01em;
+
+  --text-subhead: 14px;
+  --text-subhead--line-height: 1.55;
+  --text-subhead--font-weight: 400;
+  --text-subhead--letter-spacing: 0em;
+
+  --text-subhead-strong: 14px;
+  --text-subhead-strong--line-height: 1.45;
+  --text-subhead-strong--font-weight: 600;
+  --text-subhead-strong--letter-spacing: 0em;
+
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 500;
+  --text-caption--letter-spacing: 0em;
+
+  --text-micro: 10px;
+  --text-micro--line-height: 14px;
+  --text-micro--font-weight: 500;
+  --text-micro--letter-spacing: 0.08em;
+
+  --text-code: 12px;
+  --text-code--line-height: 1.6;
+  --text-code--font-weight: 400;
+  --text-code--letter-spacing: 0em;
+
+  --text-label: 11px;
+  --text-label--line-height: 14px;
+  --text-label--font-weight: 600;
+  --text-label--letter-spacing: 0.06em;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  html {
+    @apply font-sans scroll-smooth;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-text text-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-brand-soft text-text;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
