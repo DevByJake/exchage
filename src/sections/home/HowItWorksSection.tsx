@@ -1,11 +1,18 @@
+import { useTranslations } from "next-intl";
 import { Fragment } from "react";
 
 import { Section } from "@/components/layout/Section";
 import { BlueprintCanvas } from "@/components/shared/blueprint/BlueprintCanvas";
-import { CodeBlock } from "@/components/shared/blueprint/CodeBlock";
+import { CodeBlock, type CodeLine } from "@/components/shared/blueprint/CodeBlock";
 import { Reveal } from "@/components/shared/Reveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { howItWorks } from "@/constant/home-content";
+
+/** Step order + illustrative code (code is not translated); copy is `home.howItWorks.steps.<key>`. */
+const steps: { key: "list" | "match" | "handoff"; code: CodeLine[] }[] = [
+  { key: "list", code: [[["id", "listing"], ["p", "."], ["m", "create"], ["p", "({ "], ["id", "have"], ["p", ": "], ["s", '"camera"'], ["p", " })"]]] },
+  { key: "match", code: [[["id", "ai"], ["p", "."], ["m", "match"], ["p", "({ "], ["id", "people"], ["p", ": "], ["s", '"3–10"'], ["p", " })"]]] },
+  { key: "handoff", code: [[["id", "chain"], ["p", "."], ["m", "handoff"], ["p", "({ "], ["id", "confirm"], ["p", ": "], ["s", "true"], ["p", " })"]]] },
+];
 
 /** Double-trace connector with pins: horizontal on desktop, vertical on mobile. */
 function Connector() {
@@ -20,29 +27,30 @@ function Connector() {
 
 /** A wired pipeline of three modules (MASTER.md §2 "Blueprint system"). */
 export function HowItWorksSection() {
+  const t = useTranslations("home.howItWorks");
   return (
     <Section id="how-it-works" aria-labelledby="how-title">
-      <SectionHeading id="how-title" eyebrow={howItWorks.eyebrow} title={howItWorks.title} />
+      <SectionHeading id="how-title" eyebrow={t("eyebrow")} title={t("title")} />
 
       <BlueprintCanvas className="mt-14 md:mt-20" contentClassName="py-8 md:px-10 md:py-12">
         <ol className="flex flex-col lg:flex-row lg:items-stretch">
-          {howItWorks.steps.map((step, i) => (
-            <Fragment key={step.title}>
+          {steps.map((step, i) => (
+            <Fragment key={step.key}>
               {i > 0 && <Connector />}
-              <Reveal as="li" delay={i * 0.1} className="flex-1 rounded-card border border-border bg-surface p-5 md:p-6">
+              <Reveal as="li" delay={i * 0.1} className="relative bolts flex-1 rounded-card border border-border bg-surface p-5 md:p-6">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-micro text-text-tertiary uppercase">
-                    {String(i + 1).padStart(2, "0")} / {step.title}
+                    {String(i + 1).padStart(2, "0")} / {t(`steps.${step.key}.title`)}
                   </span>
                   <span aria-hidden="true" className="flex gap-1">
-                    {howItWorks.steps.map((_, k) => (
+                    {steps.map((_, k) => (
                       <span key={k} className={k <= i ? "size-1.5 bg-text" : "size-1.5 bg-border"} />
                     ))}
                   </span>
                 </div>
                 <CodeBlock lines={step.code} className="mt-5" />
-                <h3 className="mt-6 text-title1 text-text">{step.title}</h3>
-                <p className="mt-2 text-body text-text-secondary">{step.body}</p>
+                <h3 className="mt-6 text-title1 text-text">{t(`steps.${step.key}.title`)}</h3>
+                <p className="mt-2 text-body text-text-secondary">{t(`steps.${step.key}.body`)}</p>
               </Reveal>
             </Fragment>
           ))}

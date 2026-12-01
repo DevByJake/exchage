@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "title": "Notificaciones"
+  },
+  "eyebrow": "Notificaciones",
+  "title": "Notificaciones",
+  "body": "Coincidencias, enlaces y valoraciones, al momento.",
+  "markAll": "Marcar todo como visto",
+  "marked": "Estás al día.",
+  "delete": "Eliminar notificación",
+  "unseen": "Sin ver",
+  "filtersLabel": "Filtrar notificaciones",
+  "filters": {
+    "all": "Todas",
+    "BOND_MATCH": "Coincidencias",
+    "BOND_LINK_CREATED": "Enlaces nuevos",
+    "BOND_LINK_COMPLETED": "Completados",
+    "RATING": "Valoraciones"
+  },
+  "empty": {
+    "title": "Estás al día",
+    "hint": "Te avisaremos cuando pase algo."
+  }
+}

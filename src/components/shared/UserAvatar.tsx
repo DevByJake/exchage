@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { cn } from "@/lib/utils";
 
 const sizes = {
@@ -7,13 +9,17 @@ const sizes = {
   xl: "size-14 rounded-md text-title3",
 } as const;
 
-/** Rounded-square initials avatar (MASTER.md §2: never circles). */
+const pixels = { sm: 24, md: 32, lg: 44, xl: 56 } as const;
+
+/** Rounded-square avatar (MASTER.md §2: never circles). Shows the photo when `src` is set, else the initial. */
 export function UserAvatar({
   name,
+  src,
   size = "md",
   className,
 }: {
   name: string;
+  src?: string | null;
   size?: keyof typeof sizes;
   className?: string;
 }) {
@@ -21,12 +27,16 @@ export function UserAvatar({
     <span
       aria-hidden="true"
       className={cn(
-        "inline-grid shrink-0 place-items-center border border-border bg-surface-muted font-semibold text-text select-none",
+        "relative inline-grid shrink-0 place-items-center overflow-hidden border border-border bg-surface-muted font-semibold text-text select-none",
         sizes[size],
         className,
       )}
     >
-      {name.charAt(0).toUpperCase()}
+      {src ? (
+        <Image src={src} alt="" fill sizes={`${pixels[size]}px`} unoptimized className="object-cover" />
+      ) : (
+        name.charAt(0).toUpperCase()
+      )}
     </span>
   );
 }

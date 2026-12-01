@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import { Check, ImagePlus } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 
 import { FieldError, FieldLabel, Input } from "@/components/ui/input";
-import { detailsStep } from "@/constant/onboarding-content";
-import { samplePhotos, type Condition, type OnboardingDraft } from "@/lib/onboarding";
+import { CONDITIONS, conditionKey, samplePhotos, type Condition, type OnboardingDraft } from "@/lib/onboarding";
 import { cn } from "@/lib/utils";
 import { Segmented } from "../Segmented";
 import { StepTitle } from "../StepTitle";
@@ -21,14 +21,17 @@ export function DetailsStep({
   update: (patch: Partial<OnboardingDraft>) => void;
 }) {
   const id = useId();
-  const [error, setError] = useState<string | null>(null);
+  const t = useTranslations("onboarding.details");
+  const mt = useTranslations("marketplace");
+  /** A message key (`notImage` / `tooBig`), translated at render so it follows the language. */
+  const [error, setError] = useState<"notImage" | "tooBig" | null>(null);
   const [dragging, setDragging] = useState(false);
-  const samples = samplePhotos(draft.category);
+  const samples = samplePhotos(draft.category, mt);
 
   const takeFile = (file: File | undefined) => {
     if (!file) return;
-    if (!file.type.startsWith("image/")) return setError(detailsStep.notImage);
-    if (file.size > MAX_BYTES) return setError(detailsStep.tooBig);
+    if (!file.type.startsWith("image/")) return setError("notImage");
+    if (file.size > MAX_BYTES) return setError("tooBig");
     setError(null);
     update({ photo: { src: URL.createObjectURL(file), uploaded: true } });
   };
@@ -48,17 +51,17 @@ export function DetailsStep({
 
   return (
     <div className="mx-auto max-w-2xl">
-      <StepTitle>{detailsStep.title}</StepTitle>
-      <p className="mt-3 text-body text-text-secondary">{detailsStep.body}</p>
+      <StepTitle>{t("title")}</StepTitle>
+      <p className="mt-3 text-body text-text-secondary">{t("body")}</p>
 
       {/* photo */}
       <div className="mt-10">
         {draft.photo ? (
-          <div className="overflow-hidden rounded-card border border-border bg-surface">
+          <div className="relative bolts bolts-sm overflow-hidden rounded-card border border-border bg-surface">
             <div className="relative aspect-4/3 bg-surface-muted">
               <Image
                 src={draft.photo.src}
-                alt={draft.title || "Your item"}
+                alt={draft.title || t("yourItem")}
                 fill
                 unoptimized={draft.photo.uploaded}
                 sizes="(min-width: 768px) 672px, 100vw"
@@ -70,7 +73,7 @@ export function DetailsStep({
                 htmlFor={`${id}-file`}
                 className="cursor-pointer rounded-full text-subhead-strong text-text underline underline-offset-4 focus-within:ring-2 focus-within:ring-brand"
               >
-                {detailsStep.replace}
+                {t("replace")}
                 {fileInput}
               </label>
               <button
@@ -78,7 +81,7 @@ export function DetailsStep({
                 onClick={() => update({ photo: null })}
                 className="cursor-pointer rounded-full text-subhead-strong text-text-secondary underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
-                {detailsStep.remove}
+                {t("remove")}
               </button>
             </div>
           </div>
@@ -101,17 +104,17 @@ export function DetailsStep({
             )}
           >
             <ImagePlus className="size-8 text-text" strokeWidth={1.5} />
-            <span className="text-body-strong text-text">{detailsStep.upload}</span>
-            <span className="text-caption text-text-tertiary">{detailsStep.uploadHint}</span>
+            <span className="text-body-strong text-text">{t("upload")}</span>
+            <span className="text-caption text-text-tertiary">{t("uploadHint")}</span>
             {fileInput}
           </label>
         )}
-        <FieldError>{error}</FieldError>
+        <FieldError>{error ? t(error) : null}</FieldError>
 
         {!draft.photo?.uploaded && (
           <div className="mt-6">
-            <p className="text-subhead-strong text-text">{detailsStep.orSample}</p>
-            <div role="radiogroup" aria-label={detailsStep.orSample} className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
+            <p className="text-subhead-strong text-text">{t("orSample")}</p>
+            <div role="radiogroup" aria-label={t("orSample")} className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
               {samples.map((s) => {
                 const selected = draft.photo?.src === s.src;
                 return (
@@ -143,23 +146,24 @@ export function DetailsStep({
 
       {/* title */}
       <div className="mt-10">
-        <FieldLabel htmlFor={`${id}-title`}>{detailsStep.titleLabel}</FieldLabel>
+        <FieldLabel htmlFor={`${id}-title`}>{t("titleLabel")}</FieldLabel>
         <Input
           id={`${id}-title`}
           value={draft.title}
           maxLength={60}
-          placeholder={detailsStep.titlePlaceholder}
+          placeholder={t("titlePlaceholder")}
           onChange={(e) => update({ title: e.target.value })}
         />
-        <p className="mt-1.5 text-right text-caption text-text-tertiary">{draft.title.length}/60</p>
+        <p className="mt-1.5 text-right text-caption text-text-tertiary">{t("count", { count: draft.title.length, max: 60 })}</p>
       </div>
 
       {/* condition */}
       <div className="mt-6">
-        <p className="mb-2 text-subhead-strong text-text">{detailsStep.conditionLabel}</p>
+        <p className="mb-2 text-subhead-strong text-text">{t("conditionLabel")}</p>
         <Segmented<Condition>
-          label={detailsStep.conditionLabel}
-          options={detailsStep.conditions}
+          label={t("conditionLabel")}
+          options={CONDITIONS}
+          labelOf={(c) => t(`conditions.${conditionKey[c]}`)}
           value={draft.condition}
           onChange={(condition) => update({ condition })}
         />

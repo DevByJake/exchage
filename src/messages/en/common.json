@@ -1,0 +1,89 @@
+{
+  "actions": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "retry": "Try again",
+    "loadMore": "Load more",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "back": "Back",
+    "save": "Save",
+    "remove": "Remove"
+  },
+  "states": {
+    "loading": "Loading",
+    "errorTitle": "Something went wrong"
+  },
+  "errors": {
+    "offline": "We can't reach the server. Check your connection and try again.",
+    "timeout": "The server took too long to respond. Please try again.",
+    "unavailable": "This service is busy right now. Please try again in a minute.",
+    "rateLimitedFor": "Too many attempts. Please wait {seconds, plural, one {# second} other {# seconds}} and try again.",
+    "rateLimited": "Too many attempts. Please wait a moment and try again.",
+    "fallback": "Something went wrong. Please try again."
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {total}"
+  },
+  "time": {
+    "justNow": "just now"
+  },
+  "distance": {
+    "under1": "under 1 km",
+    "away": "{km} km away"
+  },
+  "rating": {
+    "outOf5": "{value} out of 5",
+    "stars": "{count, plural, one {# star} other {# stars}}"
+  },
+  "theme": {
+    "label": "Appearance",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "language": {
+    "label": "Language",
+    "change": "Change language"
+  },
+  "nav": {
+    "app": "App",
+    "skipToContent": "Skip to content"
+  },
+  "categories": {
+    "all": "All",
+    "electronics": "Electronics",
+    "books": "Books",
+    "sports": "Sports",
+    "music": "Music",
+    "home": "Home"
+  },
+  "hubs": {
+    "dhaka": {
+      "label": "Dhaka",
+      "areas": "Mirpur, Dhanmondi, Gulshan, Uttara"
+    },
+    "chattogram": {
+      "label": "Chattogram",
+      "areas": "Agrabad, GEC, Nasirabad"
+    },
+    "sylhet": {
+      "label": "Sylhet",
+      "areas": "Zindabazar, Amberkhana"
+    },
+    "khulna": {
+      "label": "Khulna",
+      "areas": "Sonadanga, Boyra"
+    },
+    "rajshahi": {
+      "label": "Rajshahi",
+      "areas": "Shaheb Bazar, Uposhohor"
+    }
+  },
+  "chain": {
+    "complete": "Exchange complete"
+  }
+}

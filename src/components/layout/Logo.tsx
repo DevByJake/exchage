@@ -1,5 +1,7 @@
-import Link from "next/link";
 
+import { useTranslations } from "next-intl";
+
+import { Link } from "@/i18n/navigation";
 import { site } from "@/constant/site";
 import { cn } from "@/lib/utils";
 
@@ -17,10 +19,11 @@ export function LogoMark({ className }: { className?: string }) {
 }
 
 export function Logo({ className }: { className?: string }) {
+  const t = useTranslations("layout");
   return (
     <Link
       href="/"
-      aria-label={`${site.name} home`}
+      aria-label={t("logoHome", { name: site.name })}
       className={cn(
         "inline-flex items-center gap-2.5 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-brand",
         className,

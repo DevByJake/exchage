@@ -2,10 +2,10 @@
 
 import { PackageSearch } from "lucide-react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
+import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 
 import { ItemCard } from "@/components/shared/ItemCard";
-import { marketplace } from "@/constant/home-content";
 import {
   categories,
   galleryTabs,
@@ -17,6 +17,9 @@ import {
 import { duration, ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
+/** How many items the landing preview shows. */
+const PREVIEW_COUNT = 6;
+
 const sorters: Record<GalleryTab, (a: MockItem, b: MockItem) => number> = {
   featured: (a, b) => Number(!!b.featured) - Number(!!a.featured) || b.popularity - a.popularity,
   popular: (a, b) => b.popularity - a.popularity,
@@ -25,6 +28,8 @@ const sorters: Record<GalleryTab, (a: MockItem, b: MockItem) => number> = {
 
 /** Gallery (MASTER.md §5 #3): tabs sort, category pills filter, grid animates. */
 export function MarketplaceGrid() {
+  const t = useTranslations("marketplace");
+  const tc = useTranslations("common.categories");
   const id = useId();
   const [tab, setTab] = useState<GalleryTab>("featured");
   const [category, setCategory] = useState<ItemCategory | "all">("all");
@@ -32,30 +37,30 @@ export function MarketplaceGrid() {
   const items = marketplaceItems
     .filter((item) => category === "all" || item.category === category)
     .sort(sorters[tab])
-    .slice(0, marketplace.previewCount);
+    .slice(0, PREVIEW_COUNT);
 
   return (
     <div>
       {/* tabs */}
       <LayoutGroup id={`${id}-tabs`}>
-        <div role="tablist" aria-label="Sort items" className="flex gap-6 border-b border-border">
-          {galleryTabs.map((t) => {
-            const selected = t.value === tab;
+        <div role="tablist" aria-label={t("grid.sortLabel")} className="flex gap-6 border-b border-border">
+          {galleryTabs.map((value) => {
+            const selected = value === tab;
             return (
               <button
-                key={t.value}
+                key={value}
                 type="button"
                 role="tab"
-                id={`${id}-tab-${t.value}`}
+                id={`${id}-tab-${value}`}
                 aria-selected={selected}
                 aria-controls={`${id}-panel`}
-                onClick={() => setTab(t.value)}
+                onClick={() => setTab(value)}
                 className={cn(
                   "relative -mb-px h-11 cursor-pointer text-subhead-strong transition-colors duration-200 outline-none focus-visible:text-brand",
                   selected ? "text-text" : "text-text-tertiary",
                 )}
               >
-                {t.label}
+                {t(`tabs.${value}`)}
                 {selected && (
                   <motion.span
                     layoutId="tab-underline"
@@ -72,15 +77,15 @@ export function MarketplaceGrid() {
       {/* category pills: horizontal scroll on mobile */}
       <LayoutGroup id={`${id}-pills`}>
         <div className="-mx-5 mt-5 overflow-x-auto px-5 scrollbar-none md:mx-0 md:px-0">
-          <div role="group" aria-label="Filter by category" className="flex w-max gap-2">
-            {categories.map((c) => {
-              const selected = c.value === category;
+          <div role="group" aria-label={t("grid.filterLabel")} className="flex w-max gap-2">
+            {categories.map((value) => {
+              const selected = value === category;
               return (
                 <button
-                  key={c.value}
+                  key={value}
                   type="button"
                   aria-pressed={selected}
-                  onClick={() => setCategory(c.value)}
+                  onClick={() => setCategory(value)}
                   className={cn(
                     "relative h-9 cursor-pointer rounded-full px-4 text-subhead-strong transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-brand",
                     selected ? "text-on-primary" : "bg-surface-muted text-text-secondary",
@@ -93,7 +98,7 @@ export function MarketplaceGrid() {
                       transition={{ duration: duration.slow, ease: ease.smooth }}
                     />
                   )}
-                  <span className="relative">{c.label}</span>
+                  <span className="relative">{tc(value)}</span>
                 </button>
               );
             })}
@@ -123,8 +128,8 @@ export function MarketplaceGrid() {
         ) : (
           <div className="flex flex-col items-center rounded-card border border-dashed border-border-strong px-6 py-20 text-center">
             <PackageSearch className="size-6 text-text-tertiary" strokeWidth={1.5} />
-            <p className="mt-4 text-body-strong text-text">{marketplace.empty}</p>
-            <p className="mt-1 text-subhead text-text-secondary">{marketplace.emptyHint}</p>
+            <p className="mt-4 text-body-strong text-text">{t("grid.empty")}</p>
+            <p className="mt-1 text-subhead text-text-secondary">{t("grid.emptyHint")}</p>
           </div>
         )}
       </div>

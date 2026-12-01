@@ -1,0 +1,38 @@
+{
+  "page": {
+    "metaTitle": "Saved",
+    "eyebrow": "Saved",
+    "title": "Saved pairs",
+    "body": "Want/offer ideas to turn into requests later."
+  },
+  "form": {
+    "add": "Save pair",
+    "adding": "Saving",
+    "offer": "Offer",
+    "want": "Want",
+    "tag": "Tag",
+    "tagPlaceholder": "e.g. music",
+    "required": "Required"
+  },
+  "search": "Search saved pairs",
+  "list": {
+    "for": "for",
+    "edit": "Edit {name}",
+    "delete": "Delete {name}"
+  },
+  "edit": {
+    "title": "Edit saved pair",
+    "save": "Save changes"
+  },
+  "delete": {
+    "title": "Delete this saved pair?",
+    "body": "This can't be undone.",
+    "confirm": "Delete",
+    "done": "Saved pair deleted."
+  },
+  "savedToast": "Saved.",
+  "empty": {
+    "title": "Nothing saved yet",
+    "hint": "Save a want/offer pair to reuse later."
+  }
+}

@@ -1,12 +1,13 @@
 import Image from "next/image";
 import { BrainCog, Check, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { Section } from "@/components/layout/Section";
 import { BlueprintCanvas } from "@/components/shared/blueprint/BlueprintCanvas";
 import { TechChip } from "@/components/shared/blueprint/TechChip";
 import { Reveal } from "@/components/shared/Reveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { problem } from "@/constant/home-content";
+import type { ThingKey } from "@/constant/mock-items";
 import { cn } from "@/lib/utils";
 
 // Both diagrams use a 400×240 grid; modules are 16% wide (= 64 units), so
@@ -14,22 +15,24 @@ import { cn } from "@/lib/utils";
 const VB = { w: 400, h: 240 };
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
-const camera = { title: "Camera", image: "https://assets.lummi.ai/assets/QmP9PGGPtQgAdVkgpg9SM32ko7ntJFFawY6ASS6x3cMH8K?auto=format&w=1500", wants: "Bicycle" };
-const bicycle = { title: "Bicycle", image: "https://assets.lummi.ai/assets/QmeVUB6UGQippUt7Qf5cp1Gr3LTDJuYPKBQrzqCUPrnPsV?auto=format&w=1500", wants: "Guitar" };
-const guitar = { title: "Guitar", image: "https://assets.lummi.ai/assets/QmYZ7ENStx5o586mP6CawUXKq7uYFhzGkF5JUUoCTUshXv?auto=format&w=1500", wants: "Camera" };
+type DemoItem = { thing: ThingKey; image: string; wants: ThingKey };
+const camera: DemoItem = { thing: "camera", image: "https://assets.lummi.ai/assets/QmP9PGGPtQgAdVkgpg9SM32ko7ntJFFawY6ASS6x3cMH8K?auto=format&w=1500", wants: "bicycle" };
+const bicycle: DemoItem = { thing: "bicycle", image: "https://assets.lummi.ai/assets/QmeVUB6UGQippUt7Qf5cp1Gr3LTDJuYPKBQrzqCUPrnPsV?auto=format&w=1500", wants: "guitar" };
+const guitar: DemoItem = { thing: "guitar", image: "https://assets.lummi.ai/assets/QmYZ7ENStx5o586mP6CawUXKq7uYFhzGkF5JUUoCTUshXv?auto=format&w=1500", wants: "camera" };
 
-function ItemModule({ item, cx, cy, label = false }: { item: typeof camera; cx: number; cy: number; label?: boolean }) {
+function ItemModule({ item, cx, cy, label = false }: { item: DemoItem; cx: number; cy: number; label?: boolean }) {
+  const t = useTranslations("home.problem");
+  const tm = useTranslations("marketplace.things");
+  const title = tm(item.thing);
   return (
     <div className="absolute w-[16%] -translate-x-1/2 -translate-y-1/2" style={{ left: pct(cx, VB.w), top: pct(cy, VB.h) }}>
       <div className="relative aspect-square overflow-hidden rounded-md border border-border bg-surface-muted">
-        <Image src={item.image} alt={item.title} fill sizes="96px" className="object-cover" />
+        <Image src={item.image} alt={title} fill sizes="96px" className="object-cover" />
       </div>
       {label && (
         <div className="absolute top-full left-1/2 mt-2 -translate-x-1/2 text-center font-mono text-micro whitespace-nowrap uppercase">
-          <p className="text-text">{item.title}</p>
-          <p className="text-text-tertiary">
-            {problem.wants} {item.wants}
-          </p>
+          <p className="text-text">{title}</p>
+          <p className="text-text-tertiary">{t("wants", { item: tm(item.wants) })}</p>
         </div>
       )}
     </div>
@@ -56,15 +59,16 @@ function Caption({ ok, children }: { ok: boolean; children: React.ReactNode }) {
 }
 
 export function ProblemSection() {
+  const problem = useTranslations("home.problem");
   return (
     <Section aria-labelledby="problem-title">
-      <SectionHeading id="problem-title" eyebrow={problem.eyebrow} title={problem.title} body={problem.body} />
+      <SectionHeading id="problem-title" eyebrow={problem("eyebrow")} title={problem("title")} body={problem("body")} />
 
       <div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-2">
         {/* Case A: broken 1-to-1 */}
         <Reveal className="overflow-hidden rounded-xl border border-border">
           <BlueprintCanvas className="rounded-none border-0" contentClassName="px-0" guides={false}>
-            <p className="absolute top-4 left-8 font-mono text-micro text-text-tertiary uppercase">{problem.failLabel}</p>
+            <p className="absolute top-4 left-8 font-mono text-micro text-text-tertiary uppercase">{problem("failLabel")}</p>
             <div className="relative aspect-[400/240]">
               <svg viewBox={`0 0 ${VB.w} ${VB.h}`} className="absolute inset-0 size-full" aria-hidden="true">
                 <g className="stroke-border-strong" strokeWidth="1">
@@ -82,18 +86,18 @@ export function ProblemSection() {
               <div className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: "50%", top: pct(110, VB.h) }}>
                 <TechChip tone="danger">
                   <X className="size-3" strokeWidth={2.5} />
-                  {problem.noMatch}
+                  {problem("noMatch")}
                 </TechChip>
               </div>
             </div>
           </BlueprintCanvas>
-          <Caption ok={false}>{problem.failNote}</Caption>
+          <Caption ok={false}>{problem("failNote")}</Caption>
         </Reveal>
 
         {/* Case B: 3-item loop around AI match */}
         <Reveal delay={0.08} className="overflow-hidden rounded-xl border border-border">
           <BlueprintCanvas className="rounded-none border-0" contentClassName="px-0" guides={false}>
-            <p className="absolute top-4 left-8 font-mono text-micro text-text-tertiary uppercase">{problem.successLabel}</p>
+            <p className="absolute top-4 left-8 font-mono text-micro text-text-tertiary uppercase">{problem("successLabel")}</p>
             <div className="relative aspect-[400/240]">
               <svg viewBox={`0 0 ${VB.w} ${VB.h}`} className="absolute inset-0 size-full" aria-hidden="true">
                 <defs>
@@ -113,12 +117,12 @@ export function ProblemSection() {
               <div className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: "50%", top: pct(150, VB.h) }}>
                 <TechChip>
                   <BrainCog className="size-3 text-brand" strokeWidth={2} />
-                  {problem.aiMatch}
+                  {problem("aiMatch")}
                 </TechChip>
               </div>
             </div>
           </BlueprintCanvas>
-          <Caption ok>{problem.successNote}</Caption>
+          <Caption ok>{problem("successNote")}</Caption>
         </Reveal>
       </div>
     </Section>

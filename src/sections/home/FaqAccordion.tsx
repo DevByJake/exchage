@@ -3,17 +3,17 @@
 import { Plus } from "lucide-react";
 import { Accordion } from "radix-ui";
 
-import { faq } from "@/constant/home-content";
+import type { FaqItem } from "@/lib/server/public-content";
 
 /** Blueprint-style accordion: single, collapsible, first item open (MASTER.md §5 #10). */
-export function FaqAccordion() {
+export function FaqAccordion({ items }: { items: FaqItem[] }) {
   return (
     <Accordion.Root type="single" collapsible defaultValue="q-0" className="space-y-3">
-      {faq.items.map((item, i) => (
+      {items.map((item, i) => (
         <Accordion.Item
           key={item.q}
           value={`q-${i}`}
-          className="overflow-hidden rounded-card border border-border bg-surface transition-[border-color] duration-200 data-[state=open]:border-text"
+          className="relative bolts bolts-sm overflow-hidden rounded-card border border-border bg-surface transition-[border-color] duration-200 data-[state=open]:border-text"
         >
           <Accordion.Header asChild>
             <h3>
@@ -32,7 +32,7 @@ export function FaqAccordion() {
             </h3>
           </Accordion.Header>
           <Accordion.Content className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
-            <p className="pr-5 pb-6 pl-[76px] text-body text-text-secondary sm:pr-16 sm:pl-[80px]">{item.a}</p>
+            <p className="pr-5 pb-6 pl-[76px] text-body whitespace-pre-line text-text-secondary sm:pr-16 sm:pl-[80px]">{item.a}</p>
           </Accordion.Content>
         </Accordion.Item>
       ))}

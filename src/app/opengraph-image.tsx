@@ -3,10 +3,11 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 import { site } from "@/constant/site";
+import siteText from "@/messages/en/site.json";
 
 // Share image (MASTER.md §4b). Static at build time. Colours are literal hex here
 // because this renders to a PNG, not the themed DOM.
-export const alt = `${site.name}: ${site.tagline}`;
+export const alt = `${site.name}: ${siteText.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

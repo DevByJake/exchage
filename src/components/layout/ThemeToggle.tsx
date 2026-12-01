@@ -1,31 +1,34 @@
 "use client";
 
 import { Monitor, Moon, Sun } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
 
 import { cn } from "@/lib/utils";
 
 const options = [
-  { value: "system", label: "System", icon: Monitor },
-  { value: "light", label: "Light", icon: Sun },
-  { value: "dark", label: "Dark", icon: Moon },
+  { value: "system", icon: Monitor },
+  { value: "light", icon: Sun },
+  { value: "dark", icon: Moon },
 ] as const;
 
 const subscribe = () => () => {};
 
 /** Segmented System / Light / Dark control (MASTER.md §2 Colours). */
 export function ThemeToggle({ className }: { className?: string }) {
+  const t = useTranslations("common.theme");
   const { theme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(subscribe, () => true, () => false);
 
   return (
     <div
       role="radiogroup"
-      aria-label="Appearance"
+      aria-label={t("label")}
       className={cn("inline-flex items-center gap-0.5 rounded-full border border-border bg-surface p-0.5", className)}
     >
-      {options.map(({ value, label, icon: Icon }) => {
+      {options.map(({ value, icon: Icon }) => {
+        const label = t(value);
         const active = mounted && theme === value;
         return (
           <button

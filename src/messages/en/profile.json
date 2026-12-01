@@ -1,0 +1,76 @@
+{
+  "page": {
+    "metaTitle": "Profile",
+    "eyebrow": "Profile",
+    "title": "Your profile",
+    "body": "This is what other members see.",
+    "viewPublic": "View public profile",
+    "ratingsTitle": "Ratings you've received"
+  },
+  "form": {
+    "photo": "Profile photo",
+    "cover": "Cover image",
+    "name": "Full name",
+    "email": "Email",
+    "emailHint": "Email can't be changed.",
+    "phone": "Phone",
+    "phonePlaceholder": "+8801…",
+    "gender": "Gender",
+    "genderNone": "Prefer not to say",
+    "genders": {
+      "MALE": "Male",
+      "FEMALE": "Female"
+    },
+    "dateOfBirth": "Date of birth",
+    "address": "Area",
+    "addressPlaceholder": "e.g. Dhanmondi, Dhaka",
+    "bio": "Bio",
+    "bioPlaceholder": "A line about you and what you like to trade.",
+    "save": "Save profile",
+    "saving": "Saving",
+    "saved": "Profile saved.",
+    "imageTooBig": "Images must be under 5 MB.",
+    "imageType": "Use a JPG, PNG or WebP image."
+  },
+  "validation": {
+    "nameRequired": "Enter your full name",
+    "nameTooLong": "Keep it under 100 characters",
+    "phoneTooLong": "Keep it under 30 characters",
+    "phoneInvalid": "Enter a valid phone number",
+    "addressTooLong": "Keep it under 200 characters",
+    "bioTooLong": "Keep it under 500 characters"
+  },
+  "ratings": {
+    "noneTitle": "No ratings yet",
+    "noneHint": "Ratings appear after completed bond links.",
+    "count": "{count, plural, one {# rating} other {# ratings}}",
+    "forExchange": "{offer} → {want}"
+  },
+  "public": {
+    "metaTitle": "Member",
+    "memberSince": "Member since {date}",
+    "completed": "{count, plural, one {# completed exchange} other {# completed exchanges}}",
+    "noRatings": "No ratings yet",
+    "ratingSummary": "{average} ({count})",
+    "message": "Message",
+    "report": "Report",
+    "ratingsTitle": "Ratings",
+    "notFoundTitle": "Member not found",
+    "notFoundHint": "This profile may have been removed.",
+    "isYou": "This is your public profile."
+  },
+  "report": {
+    "title": "Report this member",
+    "body": "Reports are private. Our team reviews every one.",
+    "incident": "What happened?",
+    "note": "Details (optional)",
+    "submit": "Send report",
+    "done": "Thanks. Our team will review your report.",
+    "incidents": {
+      "unprofessional": "Unprofessional behaviour",
+      "noCollaboration": "Failure to collaborate",
+      "spam": "Spam",
+      "other": "Other"
+    }
+  }
+}

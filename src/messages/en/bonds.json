@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "list": "Bond links",
+    "detail": "Bond link"
+  },
+  "status": {
+    "Ongoing": "Ongoing",
+    "Completed": "Completed",
+    "Canceled": "Canceled"
+  },
+  "list": {
+    "eyebrow": "Bond links",
+    "title": "Your bond links",
+    "body": "Agreed exchanges. Mark yours complete once you've handed over your item.",
+    "tabsLabel": "Filter bond links",
+    "tabs": {
+      "all": "All",
+      "Ongoing": "Ongoing",
+      "Completed": "Completed",
+      "Canceled": "Canceled"
+    },
+    "search": "Search by name",
+    "empty": {
+      "title": "No bond links yet",
+      "hint": "Open a request's matches and create a bond link to start an exchange."
+    },
+    "progress": "{done, number} of {total, number} done",
+    "members": "{count, plural, one {# person} other {# people}}"
+  },
+  "detail": {
+    "back": "All bond links",
+    "openChat": "Open chat",
+    "markComplete": "Mark my part complete",
+    "marked": "You've marked your part complete.",
+    "youMarked": "You've marked your part complete",
+    "cancel": "Cancel bond link",
+    "cancelTitle": "Cancel this bond link?",
+    "cancelBody": "Everyone is notified and their requests go back to matching. The chat stays readable.",
+    "cancelReason": "Reason (optional)",
+    "canceled": "Bond link canceled.",
+    "canceledAt": "Canceled {when}",
+    "completedAt": "Completed {when}",
+    "completion": "Completion",
+    "chain": "The chain",
+    "you": "You",
+    "done": "Done",
+    "gives": "gives <b>{offer}</b> → {to}",
+    "toYou": "you",
+    "receives": "gets {want}",
+    "rateTitle": "Rate your partners",
+    "rateBody": "How did each exchange go?",
+    "rateLabel": "Rate {name}",
+    "rate": "Submit rating",
+    "rated": "Thanks for rating.",
+    "notFound": {
+      "title": "Bond link not found",
+      "hint": "You may not be part of it."
+    }
+  }
+}

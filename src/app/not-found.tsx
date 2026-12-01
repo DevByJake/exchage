@@ -1,20 +1,21 @@
 import Link from "next/link";
 
-import { Logo } from "@/components/layout/Logo";
-import { Button } from "@/components/ui/button";
-
-export default function NotFound() {
+/**
+ * 404 for paths outside any locale (rare: the proxy prefixes almost every path,
+ * so localized 404s come from `[locale]/not-found.tsx`). No providers here, so
+ * plain tokens and a plain link.
+ */
+export default function GlobalNotFound() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center px-5 py-24 text-center">
-      <Logo />
-      <p className="mt-12 text-hero text-text-tertiary">404</p>
-      <h1 className="mt-4 text-title1 text-text">This page isn&apos;t here yet</h1>
-      <p className="mt-2 max-w-sm text-body text-text-secondary">
-        It may have moved, or it&apos;s still being built.
-      </p>
-      <Button asChild className="mt-8">
-        <Link href="/">Back to home</Link>
-      </Button>
-    </main>
+    <html lang="en">
+      <body className="grid min-h-dvh place-items-center bg-background px-5 text-center text-text">
+        <main>
+          <p className="text-hero text-text-tertiary">404</p>
+          <Link href="/" className="mt-6 inline-block text-body-strong text-brand underline underline-offset-4">
+            exchange-bd
+          </Link>
+        </main>
+      </body>
+    </html>
   );
 }

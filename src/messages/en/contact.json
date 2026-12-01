@@ -1,0 +1,25 @@
+{
+  "eyebrow": "Contact",
+  "title": "Get in touch",
+  "body": "Questions, partnerships or press. We usually reply within two working days.",
+  "email": "Email",
+  "phone": "Phone",
+  "form": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "message": "Message",
+    "submit": "Send message",
+    "submitting": "Sending",
+    "done": "Message sent. We'll get back to you soon.",
+    "again": "Send another"
+  },
+  "validation": {
+    "nameRequired": "Enter your name",
+    "nameTooLong": "Keep it under 100 characters",
+    "emailInvalid": "Enter a valid email address",
+    "phoneTooLong": "Keep it under 30 characters",
+    "messageTooShort": "Tell us a little more (10+ characters)",
+    "messageTooLong": "Keep it under 5,000 characters"
+  }
+}

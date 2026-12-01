@@ -1,0 +1,40 @@
+{
+  "page": {
+    "metaTitle": "Settings",
+    "eyebrow": "Settings",
+    "title": "Settings",
+    "body": "Password, feedback and your account."
+  },
+  "password": {
+    "title": "Change password",
+    "body": "You'll stay logged in on this device; other sessions are signed out.",
+    "current": "Current password",
+    "currentRequired": "Enter your current password",
+    "next": "New password",
+    "confirm": "Confirm new password",
+    "submit": "Update password",
+    "submitting": "Updating",
+    "done": "Password updated."
+  },
+  "feedback": {
+    "title": "Send feedback",
+    "body": "Tell us what's working and what isn't. We read everything.",
+    "name": "Your name",
+    "defaultName": "Member",
+    "message": "Feedback",
+    "submit": "Send feedback",
+    "submitting": "Sending",
+    "done": "Thanks for your feedback!",
+    "required": "Please write a few words"
+  },
+  "danger": {
+    "title": "Delete account",
+    "body": "Your profile and open requests are removed. Linked requests stay so existing bond links keep working. This can't be undone.",
+    "button": "Delete my account",
+    "confirmTitle": "Delete your account?",
+    "confirmBody": "Enter your password to confirm.",
+    "password": "Password",
+    "confirm": "Delete account",
+    "done": "Your account has been deleted."
+  }
+}

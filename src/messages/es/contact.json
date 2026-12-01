@@ -1,0 +1,25 @@
+{
+  "eyebrow": "Contacto",
+  "title": "Ponte en contacto",
+  "body": "Dudas, colaboraciones o prensa. Solemos responder en dos días hábiles.",
+  "email": "Correo",
+  "phone": "Teléfono",
+  "form": {
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "phone": "Teléfono (opcional)",
+    "message": "Mensaje",
+    "submit": "Enviar mensaje",
+    "submitting": "Enviando",
+    "done": "Mensaje enviado. Te responderemos pronto.",
+    "again": "Enviar otro"
+  },
+  "validation": {
+    "nameRequired": "Escribe tu nombre",
+    "nameTooLong": "Usa menos de 100 caracteres",
+    "emailInvalid": "Escribe un correo electrónico válido",
+    "phoneTooLong": "Usa menos de 30 caracteres",
+    "messageTooShort": "Cuéntanos un poco más (10 caracteres o más)",
+    "messageTooLong": "Usa menos de 5000 caracteres"
+  }
+}

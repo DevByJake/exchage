@@ -16,7 +16,7 @@ Status: **v2** (2026-11-28). The design direction changed to a minimal, editoria
 
 ### Audience
 - **Bangladesh first** (local hubs such as Dhaka and Chattogram, meet-up or courier hand-offs), **designed to scale globally**.
-- English UI now. Keep all copy in one place (`src/constant/`) so Bangla can be added later.
+- Three languages: **English (default), Spanish, Bangla** (§4d). Every user-facing string comes from `src/messages/<locale>/*.json`.
 - Mobile-first: most BD users arrive on a phone.
 
 ### Key terms (use these words consistently in UI copy)
@@ -173,6 +173,7 @@ The exchange chain is drawn like a technical blueprint or circuit board. It is t
 ### Blueprint system (site-wide)
 The chain visual's circuit/blueprint language is used across the landing page, so the whole site reads as one system. Shared primitives live in `components/shared/blueprint/`:
 - **`BlueprintCanvas`:** a `background` panel (1px border, radius 24) with hatched edge strips, hairline frame lines and optional dashed vertical guides. Content sits inside the frame.
+- **Bolted cards (`bolts`):** every card surface (content cards, list containers, form panels, the item-card info panel, chain-ring nodes, the account menu) carries **four corner "bolt" dots**, the same mark as the `TechChip` corners, so the whole UI reads as one engineered blueprint. Use the `bolts` utility (3px `text` dots inset 10px) on any `rounded-card` surface, or `bolts-sm` (inset 6px) on tight cards (`p-2`/`p-3`) and `divide-y` lists. The dots are drawn in `::after` above the content, so they stay visible on cover photos; the element must be positioned (`relative`/`absolute`). Not on skeletons, dashed drop zones, photo thumbnails or chat bubbles.
 - **`TechChip`:** a double-ring pill (outer `background` + border, inner `surface` + border) with four corner dots and mono `micro` text. Use it for status and labels such as "AI match", "No match" or "AI match ready".
 - **`CodeBlock`:** code-editor lines (line numbers, mono `code`, token colours: identifiers `text`, methods `brand`, strings `success-text`, punctuation `text-tertiary`). Code is always illustrative and short (1–4 lines).
 - **Traces:** 1px orthogonal lines (`border-strong`; `success` when complete; `danger` only for a "no match" break), with small square pins at the ends.
@@ -238,6 +239,10 @@ Short, plain and confident. Talk about **items and people**, not "solutions". Us
 | `sonner` | Dark-pill toasts |
 | `vaul` (shadcn `drawer`) | Mobile bottom sheets (when needed) |
 | `react-hook-form` + `zod` + `@hookform/resolvers` | Auth forms and validation |
+| `@reduxjs/toolkit` + `react-redux` | Client state (auth session) and **RTK Query** for every client-side API call (§4c) |
+| `socket.io-client` | Real-time chat, typing, presence and notifications (§4c Real-time) |
+| `sanitize-html` | Server-side sanitising of admin HTML (about, terms, privacy, partners) |
+| `next-intl` | i18n: locale routing, message files, ICU plurals, locale-aware formatting (§4d) |
 
 ### Rules
 - Don't add a new dependency without adding it to this table first.
@@ -245,42 +250,50 @@ Short, plain and confident. Talk about **items and people**, not "solutions". Us
 - **Exception:** lucide v1 has no brand logos, so social and Google marks live in `components/shared/brand-icons.tsx`. This is the only place hand-written icon SVGs are allowed.
 - `cn()` in `lib/utils.ts` is configured so tailwind-merge knows our type scale. **When you add a type variant to `globals.css`, add it there too**; otherwise `cn("text-title1", "text-text")` silently drops the size.
 - **Images:** item photos are WebP in `public/images/items/`. Use `next/image` with `sizes`, and lazy-load everything except the hero.
-- Auth is **UI only** for now: forms validate with zod and submit to a mock function in `src/lib/auth.ts` that simulates latency and errors. It gets swapped for the real API later.
-- Sign-in methods: **email + password** and **Google** (button only for now).
+- Auth uses the **real backend API** (§4c). Sign-in methods: **email + password**. Google is a button only, showing a "coming soon" toast until a Google client ID is configured.
 
 ## 4. Folder structure & code rules
 
 ```
 src/
 ├─ app/
-│  ├─ layout.tsx              # <html>, Geist font, providers, metadata
+│  ├─ layout.tsx              # pass-through (imports globals.css)
+│  ├─ not-found.tsx           # bare 404 for paths outside any locale
 │  ├─ globals.css             # tokens, @theme, type utilities, base styles
-│  ├─ not-found.tsx
-│  ├─ (marketing)/
-│  │  ├─ layout.tsx           # Header + Footer
-│  │  └─ page.tsx             # landing page (composes sections only)
-│  ├─ (onboarding)/
-│  │  ├─ layout.tsx           # focused full-screen layout: slim top bar, no marketing header/footer
-│  │  └─ signup/page.tsx      # renders <OnboardingFlow />
-│  └─ (auth)/
-│     ├─ layout.tsx           # split layout: form left, dark brand panel right (stacked on mobile)
-│     ├─ login/page.tsx
-│     ├─ forgot-password/page.tsx
-│     └─ reset-password/page.tsx
+│  ├─ sitemap.ts · robots.ts · manifest.ts · opengraph-image.tsx · icons
+│  ├─ api/auth/               # BFF route handlers that own the refresh-token cookie (§4c)
+│  │  └─ login · verify-email · reset-password · refresh · logout · change-password /route.ts
+│  └─ [locale]/               # every page lives under the locale segment (§4d)
+│     ├─ layout.tsx           # <html lang>, fonts, NextIntlClientProvider, providers, metadata
+│     ├─ not-found.tsx · [...rest]/page.tsx   # localized 404
+│     ├─ (marketing)/         # Header + Footer; landing, about, partners, contact, terms, privacy
+│     ├─ (onboarding)/        # focused layout; signup/page.tsx renders <OnboardingFlow />
+│     ├─ (auth)/              # split layout; login, verify-email, forgot-password
+│     └─ (app)/               # signed-in app shell (§5c): dashboard, requests, bonds, messages…
+├─ proxy.ts                   # Next 16 proxy: auth redirects, then next-intl locale routing
+├─ i18n/                      # routing.ts (locales, localizePath), navigation.ts (Link, useRouter…),
+│                             # request.ts, messages.ts (namespaces), global.d.ts (typed keys)
+├─ messages/<locale>/<namespace>.json   # all UI text (en is the source of truth)
 ├─ components/
 │  ├─ ui/                     # shadcn-generated primitives (restyled to tokens)
-│  ├─ layout/                 # Header, Footer, Container, Section, Logo, ThemeToggle
+│  ├─ layout/                 # Header, Footer, Container, Section, Logo, ThemeToggle, LanguageSwitcher
 │  ├─ shared/                 # ItemCard, UserAvatar, SectionHeading, ChainRing, Reveal,
 │  │                          # brand-icons, ResponsiveSheet, EmptyState, ErrorState, Skeletons
-│  ├─ auth/                   # PasswordInput, GoogleButton, AuthHeader, LoginForm
+│  ├─ auth/                   # PasswordInput, GoogleButton, OtpInput, LoginForm, VerifyEmailForm,
+│  │                          # ForgotPasswordFlow, UserMenu, HeaderAuthActions
 │  └─ onboarding/             # OnboardingFlow (state + bottom bar), OptionCard, steps/*
 ├─ sections/
 │  └─ home/                   # one file per landing section (HeroSection.tsx …)
-├─ providers/                 # ThemeProvider, MotionConfig, Toaster
+├─ providers/                 # ThemeProvider, MotionConfig, Toaster, StoreProvider
+├─ store/                     # Redux store + RTK Query (§4c)
+│  ├─ store.ts · hooks.ts     # makeStore(), typed hooks
+│  ├─ api/                    # base-api.ts (createApi), base-query.ts (auth + re-auth), api-types.ts
+│  └─ features/<feature>/     # <feature>-api.ts (injectEndpoints), <feature>-slice.ts, <feature>-types.ts
 ├─ hooks/                     # use-media-query.ts …
 ├─ lib/
 │  ├─ utils.ts                # cn()
-│  ├─ auth.ts                 # mock auth functions
+│  ├─ api-error.ts            # normalise RTK Query errors → message / field errors
+│  ├─ server/                 # server-only helpers: env, backend fetch, session cookie
 │  ├─ motion.ts               # shared easing, durations, variants
 │  ├─ onboarding.ts           # onboarding types, step list, buildDemoChain()
 │  └─ validations/auth.ts     # zod schemas
@@ -303,7 +316,7 @@ public/
    - `<Section tone="default" | "surface" | "dark">` sets the background band.
    - `dark` adds the `dark` class, so everything inside uses dark tokens automatically.
 6. **Hydration:** client components must render the same markup on the server and on the first client render. Browser-only values (reduced motion, theme, window size) are applied only after mount, using the `useSyncExternalStore` "hydrated" pattern in `ChainRing` and `ThemeToggle`.
-7. **Copy** lives in `src/constant/*`, not inside JSX, so Bangla can be added later.
+7. **Copy** lives in `src/messages/<locale>/<namespace>.json` (§4d), never inside JSX or `src/constant/`. `src/constant/` holds only non-text config (hrefs, icons, ids, images).
 8. **Images:** always `next/image` with `alt` and `sizes`. Store them locally in `public/images`, with no hotlinked URLs.
 9. **Icons:** lucide components only. Inline `<svg>` is allowed only for custom illustrations, such as the chain ring or the hub map.
 10. **Accessibility:**
@@ -314,10 +327,105 @@ public/
 11. **Responsive:** build mobile-first and check at 375, 768, 1024 and 1440px. No horizontal scroll.
 12. **Done means:** `npm run lint` and `npm run build` pass, light and dark themes are both checked, and reduced motion is checked.
 
+## 4c. Data layer & API
+Backend: the Banky Bondy API (`API_WEBSITE.md`). Base URL from **`BACKEND_API_URL`** (server env, never exposed to the client).
+- **Client calls go through a same-origin rewrite:** `/backend/:path*` → `BACKEND_API_URL/:path*` (`next.config.ts`). There's no CORS dependency, and the backend URL stays out of the bundle.
+- **Tokens:**
+  - The **refresh token lives only in an httpOnly cookie** (`eb_session`, `SameSite=Lax`, `Secure` in production, path `/`). It's set and cleared by our BFF route handlers in `app/api/auth/*`, which call the backend server-side and return **only the access token** to the browser.
+  - The **access token lives only in Redux memory**. It's never in localStorage.
+  - On load, `SessionBootstrap` calls `/api/auth/refresh` once to restore the session.
+- **RTK Query:**
+  - One `createApi` (`store/api/base-api.ts`) with **empty endpoints**. Each feature adds its own with **`injectEndpoints`** in `store/features/<feature>/<feature>-api.ts`, so endpoint code is split per feature and only loads where it's used.
+  - Responses are unwrapped from the `{ success, message, data }` envelope with `transformResponse`.
+  - **Tags:** every list/detail query `providesTags`, and every mutation `invalidatesTags`. Don't refetch by hand.
+- **Re-auth:**
+  - `baseQueryWithReauth` adds `Authorization: Bearer`.
+  - On a **401** it refreshes **once, single-flight** (concurrent 401s share one refresh), then retries. If the refresh fails, it ends the session.
+- **Errors:**
+  - Always use `getApiErrorMessage(error)` (`lib/api-error.ts`), which handles network, timeout, 429 (`Retry-After`) and 503 errors.
+  - Use `getApiFieldErrors(error)` to map zod `issues` onto form fields.
+  - Never show raw backend text such as `stack`; the BFF strips it.
+- **Polling** (e.g. bond-request matches): use RTK Query `pollingInterval` only while the status is `queued`/`processing`, then set it to `0`. Polling stops automatically on unmount.
+- **SEO:** public, crawlable content (e.g. the FAQ from `/manage/get-faq`) is fetched **server-side** in a Server Component with `next: { revalidate }` (ISR) and a local fallback. Never fetch it client-side.
+- **Guest-only pages** (`/login`, `/signup`, `/forgot-password`, `/verify-email`) redirect to `/dashboard` in `proxy.ts` when the session cookie exists. **App pages** (§5c) redirect guests to `/login?next=…`.
+- **Feature slices** (`store/features/`): `auth`, `user`, `bond-request`, `bond-link`, `rating`, `bond` (saved pairs), `chat` (conversations, messages, groups, uploads), `notification`, `support` (feedback, report, contact). Every API endpoint in `API_WEBSITE.md` has exactly one typed endpoint here.
+- **Lists:** paginated lists use `?page=` in the URL (shareable, back-button friendly). Chat history and notifications use RTK Query **infinite queries** ("Load older" / "Load more").
+- **Uploads:** multipart via `FormData` (files + a `data` JSON string). Validate type and size (≤ 50 MB, plus our own tighter limits per field) before uploading.
+- **Token-issuing calls** (`change-password`) go through the BFF like login, so the refresh token stays in the cookie.
+
+### Real-time (Socket.IO)
+- `SocketProvider` (inside the signed-in app shell **and** on marketing pages when signed in) connects **directly** to `NEXT_PUBLIC_SOCKET_URL` (Next rewrites can't proxy websockets) with `auth: { token: accessToken }` and `transports: ["websocket"]`.
+- It reconnects when the access token changes, and **disconnects and removes all listeners** on logout or unmount.
+- Socket events update the RTK Query cache (`updateQueryData`) instead of keeping a second copy of the data:
+  - `notification` → prepend + bump the unseen count + toast
+  - `conversation` → upsert the chat-list row
+  - `message-<id>` → append to the open conversation
+  - `messages-seen`, `message-deleted`, `typing`, `user-status`
+- `typing` is throttled (once per 2s). `seen` is emitted when a conversation is opened and when new messages arrive while it's open.
+
+## 5c. Signed-in app
+**Route group `(app)`**, all `noindex`, protected in `proxy.ts`: no session cookie → redirect to `/login?next=<path>`.
+
+**App shell:**
+- **Desktop (≥ `lg`):** a left sidebar with Logo, nav, and the user card plus Log out at the bottom.
+- **Mobile:** a top bar (Logo, bell, menu); the menu opens the same nav as a full-width top panel.
+- **Nav items, in order:**
+  1. Dashboard
+  2. Requests
+  3. Bond links
+  4. Messages (unread badge)
+  5. Notifications (unseen badge)
+  6. Saved
+  7. Profile
+  8. Settings
+- The active item is ink-filled; badges are small `brand` pills.
+- **Page structure:** `PageHeader` (mono eyebrow, `title1` heading, one line, actions on the right) → content.
+- **Every data view** has loading skeletons, an error state with Retry, and an empty state (icon, title, hint, primary action).
+
+| Route | Content |
+|---|---|
+| `/dashboard` | Greeting. Summary tiles (open requests, active bond links, unread messages, unseen notifications), each linking to its page. Recent requests. Active bond links. Banners from `/banner/get-all-banner` if any. |
+| `/requests` | Status tabs (Open · Linked · Expired), a list of request cards (offer → want, radius, expiry, paused badge), pagination, "New request". |
+| `/requests/new` | Form: offer, want, description, location (hub select **or** "Use my location" via the Geolocation API), radius slider (5–500 km). Content-check errors are shown inline. |
+| `/requests/[id]` | Detail with actions: Edit (inline form), Pause/Resume, Renew, Delete (confirm). **Matches:** polls while `queued`/`processing`; each cycle is drawn as a mini chain (members, offer → want, distance, match score) with "Create bond link" (name the link → `POST /bond-link/create` → go to the link). |
+| `/bonds` | Status tabs (Ongoing · Completed · Canceled), search by name, a list of bond-link cards (participants, completion count), pagination. |
+| `/bonds/[id]` | Participants and their requests in chain order. "Mark as complete" (shows "x of y done"), "Cancel" (reason, confirm), "Open chat". When completed and `canRate`, a 1–5 star rating per partner not yet in `myRatings`. |
+| `/messages` | Two panes (list + conversation; one pane at a time on mobile, using `?c=<conversationId>`). The list has search, type filter (All · Direct · Bond links · Groups), unread counts, last message and online dots. The conversation has a header (name, online/typing, group info), messages (load older, own bubbles on the right in ink, deleted placeholders, attachments, seen ticks) and a composer (text, attach images/PDF, send). Direct chats open from a profile with `?user=<profileId>`. "New group" dialog; group info (rename, photo, add/remove members). Canceled bond-link chats are read-only. |
+| `/notifications` | Type filter, list (title, message, time, unseen dot) linking via `redirectId`, "Mark all as seen", delete per item, load more. |
+| `/profile` | Edit profile (photo, cover, name, phone, gender, date of birth, address, bio; email read-only). Ratings received (summary, distribution, list). |
+| `/users/[id]` | Public profile (cover, photo, name, bio, area, member since, rating, completed bonds), "Message" and "Report" (dialog: incident type + note), and their ratings. |
+| `/saved` | Saved want/offer pairs (§7): add (offer, want, tag), edit inline, delete; search. |
+| `/settings` | Change password (via BFF; replaces the session), Feedback form, Delete account (password confirm → logout → home). |
+
+### Navbar by auth state
+- **Guest:** the marketing header (§5 #1) with Log in / Sign up. App routes redirect to login.
+- **Signed in, marketing pages:** the same marketing nav, but the right side shows a "Dashboard" button, the notification bell (live count) and the avatar menu (Dashboard, Requests, Bond links, Messages, Saved, Profile, Settings, Log out); the mobile menu shows the same links as a grid. Hero/CTA "Start exchanging" buttons go to `/requests/new` instead of `/signup`.
+- **Signed in, app routes:** the app shell (above).
+- Guest-only pages (`/login`, `/signup`, `/forgot-password`, `/verify-email`) redirect signed-in users to `/dashboard`.
+
+### Public content pages
+`/about`, `/terms`, `/privacy`, `/partners` (from `/manage/get-*`, ISR 1h) are rendered in the marketing layout. Admin HTML is **sanitised server-side** with `sanitize-html` (allow-list), with a friendly empty state when the admin hasn't written it yet. `/contact` shows the contact details from `/manage/get-contact-us` plus a form posting to `/contact-us` (5/hour). Footer links only point to pages that exist. All of these are in the sitemap.
+
+## 4d. Internationalisation (i18n)
+- **Languages:** `en` (default), `es`, `bn`. Library: **next-intl** v4.
+- **URLs:** English has no prefix (`/about`); Spanish and Bangla do (`/es/about`, `/bn/about`), `localePrefix: "as-needed"`. Every page lives under `app/[locale]/`, is statically rendered per locale (`setRequestLocale`) and has `hreflang` alternates (`languageAlternates()`) plus one sitemap entry per locale.
+- **Detection & persistence:** the first visit follows the browser's `Accept-Language` (fallback English); the choice is stored in the `NEXT_LOCALE` cookie (1 year), which the proxy honours on later visits. `proxy.ts` runs the auth redirects first, keeping the language, then the next-intl middleware.
+- **Switching:** `LanguageSwitcher` (header, mobile menu, app sidebar, auth and onboarding bars) writes the cookie and does a client-side `router.replace` to the same page in the new locale. No full reload; query and scroll are kept.
+- **Messages:** `src/messages/<locale>/<namespace>.json`, one namespace per area (`common`, `site`, `layout`, `home`, `marketplace`, `content`, `contact`, `auth`, `onboarding`, `app`, `dashboard`, `requests`, `bonds`, `notifications`, `messages`, `profile`, `saved`, `settings`). English is the source of truth and is **type-checked** (`i18n/global.d.ts`): a wrong key fails `tsc`. Spanish and Bangla must have exactly the same keys.
+- **Writing messages:** ICU syntax for variables and plurals (`"{count, plural, one {# item} other {# items}}"`), never string concatenation. Arrays of copy are objects keyed by a stable id (`"steps": { "list": {…}, "match": {…} }`), and the id order lives in code/config. Rich text uses `t.rich` with tags (`"Read the <terms>terms</terms>"`). Don't translate the brand (`exchange-bd`), people's names or ids.
+- **Using messages:** Server Components: `getTranslations("ns")` (async) or `useTranslations("ns")` (non-async). Client Components: `useTranslations("ns")`. Metadata: `generateMetadata` → `getTranslations({ locale, namespace })` → `pageMetadata({ title, description, path, locale })`.
+- **Links & navigation:** always `Link`, `useRouter`, `usePathname`, `redirect` from `@/i18n/navigation` (they keep the locale). `useSearchParams`, `notFound` and `useParams` still come from `next/navigation`.
+- **Validation:** zod schemas use message **keys** (`"auth.validation.emailInvalid"`); `FieldError` translates them, so errors switch language with the UI.
+- **Errors:** `useApiErrorMessage()` gives network/timeout/rate-limit texts in the current language; backend messages are shown as written (the API receives `Accept-Language`).
+- **Formatting:** `useFormat()` (dates, times, relative time, numbers, ratings, distance) uses `Intl` with `en-US` / `es-ES` / `bn-BD`, so Bangla shows Bengali digits. Never hand-format dates or numbers.
+- **Bangla type:** Geist has no Bengali glyphs, so `Noto Sans Bengali` (next/font, not preloaded) is second in every font stack. On `:lang(bn)` tracking is reset to normal and line-heights are relaxed (`globals.css`), because Bengali vowel signs clip at display line-heights and negative tracking breaks conjuncts. Uppercase styles are harmless (Bengali has no case).
+- **Layout:** Spanish runs ~25% longer and Bangla is taller. Buttons and chips may wrap to two lines rather than truncate key actions; nav labels stay short; check 375px in all three languages.
+- **Not localized:** the brand name, user-generated content (listings, chat, names), backend-written text, the web manifest and the OG image.
+
 ## 4b. SEO & browser behaviour
 - **Site URL:** `NEXT_PUBLIC_SITE_URL` (fallback `https://exchange-bd.com`). It is used by `metadataBase`, the sitemap, robots and JSON-LD. **Set it to the real domain before launch.**
 - **Metadata files (App Router conventions in `src/app/`):**
-  - `sitemap.ts`: every real, public route (`/`, `/signup`, `/login`). Add new pages here when they ship; never list routes that 404.
+  - `sitemap.ts`: every real, public route (`/`, `/signup`, `/login`, `/about`, `/partners`, `/contact`, `/terms`, `/privacy`). Add new pages here when they ship; never list routes that 404.
   - `robots.ts`: allow all and point to the sitemap.
   - `manifest.ts`: name, short name, theme colours and icons.
   - `icon.svg` + `favicon.ico` + `apple-icon.png`: the LogoMark (ink square, ring, one green node).
@@ -377,8 +485,9 @@ Sign-up is **not one form**. It is a guided, Airbnb-style flow that lets people 
 | 7 | **Phase 3 intro** | "Step 3", `display` "Meet your chain". | always |
 | 8 | **Matching** | Their item photo with an "AI" badge, the title "Our AI is finding your chain", and three status lines that tick off in sequence ("Scanning listings for people who want your …", "Finding someone with …", "Closing the loop"). Auto-advances after about 3s. No numbers. | auto |
 | 9 | **Your chain** | `display` "Our AI found a chain for you". Left: `ChainRing` with **You** (their photo and title) plus two sample members. Right: the three hand-offs as rows. Note: "Preview built from sample listings. Create an account to see real matches." | always |
-| 10 | **Create account** | "Create your account to lock in this chain." A summary chip (their item ↔ their want). "Continue with Google", then an "or" divider, then full name, email, password (with a strength checklist) and a terms checkbox. CTA "Create account" (mock submit; spinner; form-level error message). | form valid |
-| 11 | **Success** | A success-coloured check, `display` "Welcome, {first name}.", one line, "Back to home". No bottom bar. | n/a |
+| 10 | **Create account** | "Create your account to lock in this chain." A summary chip (their item ↔ their want). "Continue with Google", then an "or" divider, then full name, email, password (with a strength checklist) and a terms checkbox. CTA "Create account" calls `POST /user/register-user` (a spinner while submitting; server field errors are mapped onto fields, e.g. email already used). | form valid |
+| 11 | **Verify email** | "Check your email". A 6-digit `OtpInput` (the code was emailed and is valid for 5 minutes), "Resend code" with a 60s cooldown, and "Wrong email? Go back". CTA "Verify" calls the BFF `/api/auth/verify-email`, which logs the user in. Right after, the listing is created with `POST /bond-request/create` from the draft (offer = title and condition, want = specific want or category, location = hub coordinates, radius = 500 km with courier or 30 km without). | 6 digits |
+| 12 | **Success** | A success-coloured check, `display` "Welcome, {first name}.", then the **live status**: the listing is published, and AI matching polls `GET /bond-request/matches/:id` until done, showing "N possible chains found" or "No chains yet, we'll notify you". If publishing fails (e.g. the backend's content check), show the reason with "Try again" and **"Edit listing"**, an inline editor (offering title, condition, want) that saves into the draft and publishes again. "Back to home". No bottom bar. | n/a |
 
 **Demo chain logic (`buildDemoChain`)** is deterministic and uses only sample data:
 - You give your item to member A.
@@ -387,8 +496,13 @@ Sign-up is **not one form**. It is a guided, Airbnb-style flow that lets people 
 
 **Rules:**
 - All copy lives in `constant/onboarding-content.ts`.
-- State lives in `OnboardingFlow` (client) and is lost on reload. That's acceptable for the demo.
-- Uploaded photos use `URL.createObjectURL` and are revoked on change or unmount. Nothing is uploaded.
+- State lives in `OnboardingFlow` (client) and is **saved to `sessionStorage`** (`lib/onboarding-storage.ts`, key `eb_onboarding_v1`, debounced) so a reload resumes at the same step.
+  - Saved: the answers, the step, and the registered name/email (**never the password**).
+  - Uploaded photos (blob URLs) can't survive a reload: they're dropped, and the user is sent back to the photo step with a toast. Sample photos are kept.
+  - Stored data is validated with zod on load; invalid data is discarded.
+  - Cleared as soon as the email is verified (the user is then logged in and `/signup` redirects home).
+- Uploaded photos use `URL.createObjectURL` and are revoked on change or unmount. The bond-request API has no image field yet, so photos are not uploaded.
+- The "Matching" and "Your chain" steps are an illustrative demo built from sample data. The real matching starts after the listing is created (step 12).
 - No hover or shadow effects. Keyboard support everywhere: option cards are radio groups, the switch uses the `switch` role.
 
 ### Auth pages
@@ -398,14 +512,14 @@ Sign-up is **not one form**. It is a guided, Airbnb-style flow that lets people 
 
 | Page | Fields & behaviour |
 |---|---|
-| `/login` | `display` "Welcome back" plus one line. "Continue with Google" (secondary, Google mark; toast "coming soon"), then an "or" divider. Email, Password (show/hide toggle, with a "Forgot password?" link in `brand` on the label row), "Keep me logged in" checkbox. Primary "Log in" (full width, spinner while submitting). Footer: "New here? Create an account" → `/signup`. On success: toast "Welcome back" and go to `/`. **Mock cases** (`lib/auth.ts logIn`): `unknown@example.com` → "We couldn't find an account with that email."; password `wrongpass1` → "That email and password don't match." Anything else valid succeeds. |
-| `/forgot-password` | Email field and "Send reset link". The success state replaces the form with a `success-soft` confirmation and a "Back to log in" link. |
-| `/reset-password` | New password and Confirm password, then "Update password". On success, show a toast and redirect to `/login`. |
+| `/login` | `display` "Welcome back" plus one line. "Continue with Google" (secondary, Google mark; toast "coming soon"), then an "or" divider. Email, then Password (show/hide toggle, with a "Forgot password?" link in `brand` on the label row). Primary "Log in" (full width, spinner while submitting) via the BFF `/api/auth/login`. Footer: "New here? Create an account" → `/signup`. On success: toast "Welcome back, {name}" and go to `?next` (relative paths only) or `/`. **Unverified account:** resend the code and go to `/verify-email?email=…`. |
+| `/verify-email` | `?email=` is required (otherwise redirect to `/login`). The same `VerifyEmailForm` as onboarding step 11. On success: toast and go to `/`. `noindex`. |
+| `/forgot-password` | One page, three steps. (1) Email → `POST /auth/forget-password`. (2) 6-digit code → `POST /auth/verify-reset-otp`, with resend on a 60s cooldown. (3) New password and confirm → BFF `/api/auth/reset-password`, which logs the user in. Then toast and go to `/`. Each step has "Back". `noindex`. |
 
 **Form behaviour (all pages):**
 - Validate on blur, then on change, with inline error text in `danger` and `caption` size.
 - While submitting, the button shows a spinner and is disabled. **No full-page spinners.**
-- Mock errors from `lib/auth.ts`, such as "Email already in use" or "Wrong email or password", appear as a form-level message above the button.
+- Server errors appear as a form-level message above the button (`getApiErrorMessage`), and as field errors where the server names a field (`getApiFieldErrors`).
 - Autofocus the first field, and use correct `autocomplete` attributes.
 
 ### Build order
@@ -414,5 +528,6 @@ Sign-up is **not one form**. It is a guided, Airbnb-style flow that lets people 
 3. Header and Footer
 4. Landing sections 2 to 10, one at a time
 5. Sign-up onboarding flow (`/signup`)
-6. Auth layout and the remaining auth pages (`/login`, `/forgot-password`, `/reset-password`)
+6. Auth layout and the remaining auth pages (`/login`, `/verify-email`, `/forgot-password`)
+6b. API integration (§4c): store, BFF session, auth flows, onboarding listing, header session
 7. QA pass: lint, build, both themes, 375/768/1024/1440px, reduced motion

@@ -1,13 +1,14 @@
 "use client";
 
 import { Eye, EyeOff } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { Input } from "@/components/ui/input";
-import { accountStep } from "@/constant/onboarding-content";
 import { cn } from "@/lib/utils";
 
 export function PasswordInput({ className, ...props }: React.ComponentProps<typeof Input>) {
+  const t = useTranslations("auth.password");
   const [visible, setVisible] = useState(false);
 
   return (
@@ -16,7 +17,7 @@ export function PasswordInput({ className, ...props }: React.ComponentProps<type
       <button
         type="button"
         onClick={() => setVisible((v) => !v)}
-        aria-label={visible ? accountStep.hidePassword : accountStep.showPassword}
+        aria-label={visible ? t("hide") : t("show")}
         aria-pressed={visible}
         className="absolute inset-y-0 right-0 grid w-12 cursor-pointer place-items-center rounded-r-md text-text-secondary outline-none focus-visible:text-brand"
       >

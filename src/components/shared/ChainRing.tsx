@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { BrainCog, Check } from "lucide-react";
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
+import { useTranslations } from "next-intl";
 import { useEffect, useId, useState, useSyncExternalStore } from "react";
 
 import { site } from "@/constant/site";
@@ -90,7 +91,8 @@ function wideLayout(n: number) {
 
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 const boxStyle = (b: Box) => ({ left: pct(b.x, W), top: pct(b.y, H), width: pct(b.w, W), height: pct(b.h, H) });
-const toVar = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "") || "member";
+// Unicode-aware so Bangla names stay readable in the code-style log.
+const toVar = (name: string) => name.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "") || "member";
 
 /** Point at fraction t (0–1) along a polyline. */
 function along(points: Pt[], t: number): Pt {
@@ -113,6 +115,7 @@ function along(points: Pt[], t: number): Pt {
  * giver → card → receiver, plus a live chain log. Narrow: stacked version.
  */
 export function ChainRing({ nodes, completeLabel, step: controlledStep, animated = true, className }: ChainRingProps) {
+  const t = useTranslations("home.ring");
   const n = nodes.length;
   const uid = useId().replace(/:/g, "");
 
@@ -136,7 +139,7 @@ export function ChainRing({ nodes, completeLabel, step: controlledStep, animated
   const giver = complete ? -1 : step;
   const receiver = complete ? -1 : (step + 1) % n;
   const received = (i: number) => complete || (i > 0 && step > i - 1);
-  const status = complete ? completeLabel : `Hand-off ${step + 1} of ${n}`;
+  const status = complete ? completeLabel : t("handoffOf", { step: step + 1, total: n });
 
   const state = { complete, giver, receiver, received, status, step };
 
@@ -147,7 +150,7 @@ export function ChainRing({ nodes, completeLabel, step: controlledStep, animated
         <ol>
           {nodes.map((node, i) => (
             <li key={node.user.id}>
-              {node.user.name} gives {node.gives.title.toLowerCase()} to {nodes[(i + 1) % n].user.name}.
+              {t("sentence", { giver: node.user.name, item: node.gives.title, receiver: nodes[(i + 1) % n].user.name })}
             </li>
           ))}
         </ol>
@@ -179,6 +182,7 @@ type DiagramState = {
 // Wide diagram
 // ---------------------------------------------------------------------------
 function WideDiagram({ nodes, uid, reduce, complete, giver, receiver, received, status, step }: DiagramState & { reduce: boolean }) {
+  const t = useTranslations("home.ring");
   const n = nodes.length;
   const { modules, traces, rightCount } = wideLayout(n);
   const traceClass = (i: number) =>
@@ -253,7 +257,7 @@ function WideDiagram({ nodes, uid, reduce, complete, giver, receiver, received, 
 
       {/* micro label */}
       <p className="absolute font-mono text-micro text-text-tertiary uppercase" style={{ left: pct(LEFT_X, W), top: pct(14, H) }}>
-        No money. No match needed.
+        {t("tagline")}
       </p>
 
       {/* AI match chip */}
@@ -299,10 +303,11 @@ function WideDiagram({ nodes, uid, reduce, complete, giver, receiver, received, 
 
 /** "AI match" label: the visual's one brand-blue highlight (MASTER.md §1 AI matching). */
 function AiMatchLabel() {
+  const t = useTranslations("home.ring");
   return (
     <span className="flex items-center gap-1.5 font-mono text-micro whitespace-nowrap text-text uppercase">
       <BrainCog className="size-3 text-brand" strokeWidth={2} />
-      AI match
+      {t("aiMatch")}
     </span>
   );
 }
@@ -341,6 +346,7 @@ function StatusText({ complete, status }: { complete: boolean; status: string })
 
 /** The central "chain card", the exchange-bd counterpart of a payment card. */
 function ChainCard({ nodes, complete, step }: { nodes: readonly ChainNode[]; complete: boolean; step: number }) {
+  const t = useTranslations("home.ring");
   const n = nodes.length;
   const done = complete ? n : step;
   return (
@@ -363,13 +369,13 @@ function ChainCard({ nodes, complete, step }: { nodes: readonly ChainNode[]; com
       </div>
       <div className="flex items-end justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-caption text-text-tertiary">Chain</p>
+          <p className="text-caption text-text-tertiary">{t("chain")}</p>
           <p className="mt-0.5 truncate font-mono text-code text-text">{nodes.map((x) => x.user.name).join(" → ")}</p>
         </div>
         <div className="shrink-0 text-right">
-          <p className="text-caption text-text-tertiary">Hand-offs</p>
+          <p className="text-caption text-text-tertiary">{t("handoffs")}</p>
           <p className={cn("mt-0.5 font-mono text-code", complete ? "text-success-text" : "text-text")}>
-            {done}/{n}
+            {t("progress", { done, total: n })}
           </p>
         </div>
       </div>
@@ -390,10 +396,11 @@ function Module({
   received: boolean;
   compact?: boolean;
 }) {
+  const t = useTranslations("home.ring");
   return (
     <div
       className={cn(
-        "flex size-full gap-[6%] rounded-card border bg-surface p-2 transition-[border-color] duration-300",
+        "relative bolts bolts-sm flex size-full gap-[6%] rounded-card border bg-surface p-2 transition-[border-color] duration-300",
         active ? "border-text" : "border-border",
         compact && "items-center gap-3",
       )}
@@ -413,7 +420,7 @@ function Module({
           {compact && <UserAvatar name={node.user.name} size="sm" />}
           <span className="truncate text-subhead-strong text-text">{node.user.name}</span>
         </span>
-        <span className="truncate font-mono text-micro text-text-secondary uppercase">Gives {node.gives.title}</span>
+        <span className="truncate font-mono text-micro text-text-secondary uppercase">{t("gives", { item: node.gives.title })}</span>
         <span
           className={cn(
             "flex min-w-0 items-center gap-1 font-mono text-micro uppercase transition-colors duration-300",
@@ -422,7 +429,7 @@ function Module({
         >
           {received && <Check className="size-3 shrink-0" strokeWidth={2.5} />}
           <span className="truncate">
-            {received ? "Got" : "Wants"} {from.gives.title}
+            {received ? t("got", { item: from.gives.title }) : t("wants", { item: from.gives.title })}
           </span>
         </span>
       </div>

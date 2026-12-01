@@ -5,12 +5,13 @@ import { ThemeProvider } from "next-themes";
 import { Toaster } from "sonner";
 
 import { TabAwayTitle } from "@/components/shared/TabAwayTitle";
+import { StoreProvider } from "./StoreProvider";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
       <MotionConfig reducedMotion="user">
-        {children}
+        <StoreProvider>{children}</StoreProvider>
         <TabAwayTitle />
         <Toaster
           position="bottom-center"

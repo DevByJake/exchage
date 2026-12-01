@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "title": "Panel"
+  },
+  "greeting": "Hola, {name}.",
+  "greetingAnon": "¡Hola!",
+  "body": "Esto es lo que está pasando con tus intercambios.",
+  "tiles": {
+    "requests": "Solicitudes abiertas",
+    "bonds": "Enlaces activos",
+    "messages": "Mensajes sin leer",
+    "notifications": "Notificaciones nuevas"
+  },
+  "recentRequests": "Solicitudes recientes",
+  "activeBonds": "Enlaces activos",
+  "viewAll": "Ver todo",
+  "noRequests": {
+    "title": "Aún no tienes solicitudes",
+    "hint": "Cuéntanos qué tienes y qué quieres."
+  },
+  "noBonds": {
+    "title": "No hay enlaces activos",
+    "hint": "Crea uno desde las coincidencias de una solicitud."
+  }
+}

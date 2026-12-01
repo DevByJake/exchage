@@ -1,0 +1,76 @@
+{
+  "page": {
+    "metaTitle": "Perfil",
+    "eyebrow": "Perfil",
+    "title": "Tu perfil",
+    "body": "Esto es lo que ven los demás miembros.",
+    "viewPublic": "Ver perfil público",
+    "ratingsTitle": "Valoraciones recibidas"
+  },
+  "form": {
+    "photo": "Foto de perfil",
+    "cover": "Portada",
+    "name": "Nombre completo",
+    "email": "Correo",
+    "emailHint": "El correo no se puede cambiar.",
+    "phone": "Teléfono",
+    "phonePlaceholder": "+8801…",
+    "gender": "Género",
+    "genderNone": "Prefiero no decirlo",
+    "genders": {
+      "MALE": "Hombre",
+      "FEMALE": "Mujer"
+    },
+    "dateOfBirth": "Fecha de nacimiento",
+    "address": "Zona",
+    "addressPlaceholder": "p. ej., Dhanmondi, Daca",
+    "bio": "Biografía",
+    "bioPlaceholder": "Una frase sobre ti y lo que te gusta intercambiar.",
+    "save": "Guardar perfil",
+    "saving": "Guardando",
+    "saved": "Perfil guardado.",
+    "imageTooBig": "Las imágenes deben pesar menos de 5 MB.",
+    "imageType": "Usa una imagen JPG, PNG o WebP."
+  },
+  "validation": {
+    "nameRequired": "Escribe tu nombre completo",
+    "nameTooLong": "Máximo 100 caracteres",
+    "phoneTooLong": "Máximo 30 caracteres",
+    "phoneInvalid": "Escribe un teléfono válido",
+    "addressTooLong": "Máximo 200 caracteres",
+    "bioTooLong": "Máximo 500 caracteres"
+  },
+  "ratings": {
+    "noneTitle": "Aún no hay valoraciones",
+    "noneHint": "Las valoraciones aparecen tras completar enlaces.",
+    "count": "{count, plural, one {# valoración} other {# valoraciones}}",
+    "forExchange": "{offer} → {want}"
+  },
+  "public": {
+    "metaTitle": "Miembro",
+    "memberSince": "Miembro desde {date}",
+    "completed": "{count, plural, one {# intercambio completado} other {# intercambios completados}}",
+    "noRatings": "Aún no hay valoraciones",
+    "ratingSummary": "{average} ({count})",
+    "message": "Mensaje",
+    "report": "Denunciar",
+    "ratingsTitle": "Valoraciones",
+    "notFoundTitle": "Miembro no encontrado",
+    "notFoundHint": "Es posible que este perfil se haya eliminado.",
+    "isYou": "Este es tu perfil público."
+  },
+  "report": {
+    "title": "Denunciar a este miembro",
+    "body": "Las denuncias son privadas. Nuestro equipo revisa cada una.",
+    "incident": "¿Qué pasó?",
+    "note": "Detalles (opcional)",
+    "submit": "Enviar denuncia",
+    "done": "Gracias. Nuestro equipo revisará tu denuncia.",
+    "incidents": {
+      "unprofessional": "Comportamiento poco profesional",
+      "noCollaboration": "Falta de colaboración",
+      "spam": "Spam",
+      "other": "Otro"
+    }
+  }
+}

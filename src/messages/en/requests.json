@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "list": "Requests",
+    "new": "New request",
+    "detail": "Request"
+  },
+  "status": {
+    "waiting_for_link": "Open",
+    "linked": "Linked",
+    "expired": "Expired",
+    "cancelled": "Cancelled"
+  },
+  "list": {
+    "eyebrow": "Requests",
+    "title": "Your requests",
+    "body": "What you offer and what you want. Our AI matches open requests into chains.",
+    "newRequest": "New request",
+    "tabsLabel": "Filter requests",
+    "tabs": {
+      "all": "All",
+      "waiting_for_link": "Open",
+      "linked": "Linked",
+      "expired": "Expired"
+    },
+    "empty": {
+      "title": "No requests here",
+      "hint": "Create a request and our AI will start looking for a chain."
+    }
+  },
+  "card": {
+    "offers": "Offers",
+    "wants": "Wants",
+    "paused": "Paused",
+    "expires": "Expires {when}",
+    "radius": "Within {km, number} km"
+  },
+  "form": {
+    "offer": "What you're offering",
+    "offerPlaceholder": "e.g. Mirrorless camera with two lenses",
+    "want": "What you want in return",
+    "wantPlaceholder": "e.g. Road bicycle, size M",
+    "description": "Details",
+    "descriptionHint": "Optional. Condition, when you're free, anything that helps.",
+    "location": "Hand-off area",
+    "hubMode": "Choose a hub",
+    "gpsMode": "Use my location",
+    "gpsUsing": "Using your current location",
+    "gpsUsingAt": "Using your current location ({lat}, {lng})",
+    "gpsLocating": "Finding your location…",
+    "gpsDenied": "We couldn't get your location. Choose a hub instead.",
+    "radius": "Search radius",
+    "radiusValue": "{km, number} km",
+    "create": "Create request",
+    "creating": "Creating",
+    "save": "Save changes",
+    "saving": "Saving",
+    "created": "Request created. Our AI is looking for matches.",
+    "saved": "Request updated. Matching runs again."
+  },
+  "detail": {
+    "back": "All requests",
+    "edit": "Edit",
+    "editTitle": "Edit request",
+    "pause": "Pause",
+    "resume": "Resume",
+    "renew": "Renew",
+    "delete": "Delete",
+    "paused": "Request paused. It won't be matched until you resume it.",
+    "resumed": "Request resumed. Matching runs again.",
+    "renewed": "Request renewed.",
+    "deleted": "Request deleted.",
+    "deleteTitle": "Delete this request?",
+    "deleteBody": "It will be removed from matching. This can't be undone.",
+    "linkedNote": "This request is part of a bond link, so it can't be edited or deleted.",
+    "notFound": {
+      "title": "Request not found",
+      "hint": "It may have been deleted."
+    }
+  },
+  "matches": {
+    "eyebrow": "AI matches",
+    "title": "Possible chains",
+    "running": "Our AI is matching your request…",
+    "none": {
+      "title": "No chains yet",
+      "hint": "We'll notify you as soon as one forms. Wider radius = more matches."
+    },
+    "paused": "This request is paused, so it isn't being matched.",
+    "closed": "Matching only runs for open requests.",
+    "score": "{pct, number}% match",
+    "you": "You",
+    "gives": "gives <b>{offer}</b> to {to}",
+    "toYou": "you",
+    "nearby": "nearby",
+    "km": "{km, number} km",
+    "create": "Create bond link",
+    "createTitle": "Create a bond link",
+    "createBody": "Everyone in this chain will be notified and a group chat opens.",
+    "nameLabel": "Bond link name",
+    "nameDefault": "Exchange with {names}",
+    "confirm": "Create bond link",
+    "created": "Bond link created.",
+    "types": {
+      "entry": "Chain",
+      "surprise": "Surprise",
+      "empty": "Open offer"
+    }
+  },
+  "validation": {
+    "offerRequired": "Tell people what you're offering",
+    "wantRequired": "Tell people what you want",
+    "max500": "Keep it under 500 characters",
+    "max1000": "Keep it under 1000 characters",
+    "nameRequired": "Give this bond link a name",
+    "max100": "Keep it under 100 characters"
+  }
+}

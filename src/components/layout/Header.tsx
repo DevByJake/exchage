@@ -1,18 +1,30 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Dialog } from "radix-ui";
 import { useEffect, useState } from "react";
 
+import { Link } from "@/i18n/navigation";
+import { HeaderAuthActions, MobileAuthActions } from "@/components/auth/HeaderAuthActions";
 import { Button } from "@/components/ui/button";
-import { authLabels, authLinks, mainNav } from "@/constant/navigation";
 import { cn } from "@/lib/utils";
 import { Container } from "./Container";
 import { Logo } from "./Logo";
+import { LanguageSetting, LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 
+/** Landing sections in page order (MASTER.md §5); labels from `layout.nav`. */
+const mainNav = [
+  { key: "marketplace", href: "/#marketplace" },
+  { key: "howItWorks", href: "/#how-it-works" },
+  { key: "community", href: "/#community" },
+  { key: "trust", href: "/#trust" },
+  { key: "faq", href: "/#faq" },
+] as const;
+
 export function Header() {
+  const t = useTranslations("layout");
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -32,7 +44,7 @@ export function Header() {
       <Container className="grid h-16 grid-cols-[1fr_auto] items-center gap-4 lg:grid-cols-[1fr_auto_1fr]">
         <Logo />
 
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label={t("header.mainNav")} className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {mainNav.map((link) => (
               <li key={link.href}>
@@ -40,7 +52,7 @@ export function Header() {
                   href={link.href}
                   className="rounded-full px-3.5 py-2 text-subhead-strong text-text-secondary transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-brand"
                 >
-                  {link.label}
+                  {t(`nav.${link.key}`)}
                 </Link>
               </li>
             ))}
@@ -48,12 +60,8 @@ export function Header() {
         </nav>
 
         <div className="flex items-center justify-end gap-1.5">
-          <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
-            <Link href={authLinks.login}>{authLabels.login}</Link>
-          </Button>
-          <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link href={authLinks.signup}>{authLabels.signup}</Link>
-          </Button>
+          <LanguageSwitcher className="hidden sm:inline-flex" />
+          <HeaderAuthActions />
           <MobileMenu />
         </div>
       </Container>
@@ -63,13 +71,15 @@ export function Header() {
 
 /** Full-width top panel: fades in and slides down (MASTER.md §2 Patterns). */
 function MobileMenu() {
+  const t = useTranslations("layout");
+  const tc = useTranslations("common.actions");
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger asChild>
-        <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
+        <Button variant="ghost" size="icon" className="lg:hidden" aria-label={tc("openMenu")}>
           <Menu strokeWidth={1.5} />
         </Button>
       </Dialog.Trigger>
@@ -83,15 +93,15 @@ function MobileMenu() {
               </span>
             </Dialog.Title>
             <Dialog.Close asChild>
-              <Button variant="ghost" size="icon" aria-label="Close menu">
+              <Button variant="ghost" size="icon" aria-label={tc("closeMenu")}>
                 <X strokeWidth={1.5} />
               </Button>
             </Dialog.Close>
           </Container>
-          <Dialog.Description className="sr-only">Site navigation</Dialog.Description>
+          <Dialog.Description className="sr-only">{t("header.siteNav")}</Dialog.Description>
 
           <Container className="pb-6">
-            <nav aria-label="Mobile">
+            <nav aria-label={t("header.mobileNav")}>
               <ul className="divide-y divide-border border-y border-border">
                 {mainNav.map((link) => (
                   <li key={link.href}>
@@ -100,7 +110,7 @@ function MobileMenu() {
                       onClick={close}
                       className="flex h-14 items-center justify-between text-title3 text-text outline-none focus-visible:text-brand"
                     >
-                      {link.label}
+                      {t(`nav.${link.key}`)}
                       <ArrowRight className="size-4 text-text-tertiary" strokeWidth={1.5} />
                     </Link>
                   </li>
@@ -109,22 +119,12 @@ function MobileMenu() {
             </nav>
 
             <div className="mt-5 flex items-center justify-between">
-              <span className="text-subhead text-text-secondary">Appearance</span>
+              <span className="text-subhead text-text-secondary">{t("header.appearance")}</span>
               <ThemeToggle />
             </div>
+            <LanguageSetting className="mt-4" labelClassName="text-subhead text-text-secondary" />
 
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              <Button asChild variant="secondary" block>
-                <Link href={authLinks.login} onClick={close}>
-                  {authLabels.login}
-                </Link>
-              </Button>
-              <Button asChild block>
-                <Link href={authLinks.signup} onClick={close}>
-                  {authLabels.signup}
-                </Link>
-              </Button>
-            </div>
+            <MobileAuthActions onNavigate={close} />
           </Container>
         </Dialog.Content>
       </Dialog.Portal>

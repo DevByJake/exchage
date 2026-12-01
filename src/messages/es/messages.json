@@ -1,0 +1,85 @@
+{
+  "metaTitle": "Mensajes",
+  "title": "Mensajes",
+  "search": "Buscar conversaciones",
+  "filtersLabel": "Filtrar conversaciones",
+  "filters": {
+    "all": "Todas",
+    "direct": "Directos",
+    "bonds": "Enlaces",
+    "groups": "Grupos"
+  },
+  "empty": {
+    "title": "Aún no hay conversaciones",
+    "hint": "Los chats se abren cuando creas un enlace o escribes a un miembro."
+  },
+  "pick": {
+    "title": "Elige una conversación",
+    "hint": "Selecciona un chat para empezar a escribir."
+  },
+  "notFound": {
+    "title": "Conversación no encontrada",
+    "hint": "Puede que se haya eliminado o que esté más abajo en tu lista."
+  },
+  "noMessages": "Aún no hay mensajes. ¡Saluda!",
+  "loadOlder": "Cargar mensajes anteriores",
+  "composer": "Escribe un mensaje…",
+  "send": "Enviar",
+  "attach": "Adjuntar archivos",
+  "attachments": "Adjuntos",
+  "removeFile": "Quitar {name}",
+  "readOnly": "Este enlace se canceló, así que el chat es de solo lectura.",
+  "typing": "{count, plural, one {{name} está escribiendo…} other {Varias personas están escribiendo…}}",
+  "someone": "Alguien",
+  "online": "En línea",
+  "members": "{count, plural, one {# miembro} other {# miembros}}",
+  "seen": "Visto",
+  "sent": "Enviado",
+  "deleted": "Mensaje eliminado",
+  "deleteMessage": "Eliminar mensaje",
+  "deleteTitle": "¿Eliminar este mensaje?",
+  "deleteBody": "Se eliminará para todos.",
+  "back": "Todas las conversaciones",
+  "conversationInfo": "Información de la conversación",
+  "newGroup": "Nuevo grupo",
+  "groupName": "Nombre del grupo",
+  "groupMembers": "Miembros",
+  "groupMembersHint": "Elige al menos 2 personas con las que hayas chateado.",
+  "noCandidates": "Escribe primero a algunos miembros y luego podrás añadirlos a un grupo.",
+  "createGroup": "Crear grupo",
+  "groupCreated": "Grupo creado",
+  "groupInfo": "Información del grupo",
+  "groupUpdated": "Grupo actualizado",
+  "rename": "Guardar nombre",
+  "groupPhoto": "Foto del grupo",
+  "addMember": "Añadir",
+  "chooseMember": "Elige a alguien",
+  "memberAdded": "Miembro añadido",
+  "memberRemoved": "{name} eliminado del grupo",
+  "you": "(tú)",
+  "sharedMedia": "Archivos compartidos",
+  "noMedia": "Aún no se ha compartido nada.",
+  "viewBond": "Ver enlace",
+  "viewProfile": "Ver perfil",
+  "tooManyFiles": "Hasta 5 imágenes, 1 vídeo y 2 PDF por mensaje.",
+  "fileTooBig": "Los archivos deben pesar menos de 50 MB.",
+  "uploading": "Subiendo…",
+  "attachment": "Adjunto",
+  "fallbackTitle": {
+    "direct": "Mensaje directo",
+    "bond": "Enlace",
+    "group": "Grupo"
+  },
+  "preview": {
+    "none": "Aún no hay mensajes",
+    "deleted": "Mensaje eliminado",
+    "you": "Tú: {text}",
+    "photo": "Foto",
+    "video": "Vídeo",
+    "pdf": "PDF"
+  },
+  "realtime": {
+    "offline": "Estás sin conexión. Tu mensaje no se envió.",
+    "tooFast": "Estás enviando mensajes demasiado rápido. Espera un momento."
+  }
+}

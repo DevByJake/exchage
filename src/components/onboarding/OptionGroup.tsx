@@ -68,7 +68,7 @@ export function OptionGroup<T extends string>({
             onClick={() => onChange(o.value)}
             onKeyDown={(e) => onKeyDown(e, i)}
             className={cn(
-              "relative flex cursor-pointer rounded-card border bg-surface text-left transition-[border-color,background-color] duration-200 outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98]",
+              "bolts bolts-sm relative flex cursor-pointer rounded-card border bg-surface text-left transition-[border-color,background-color] duration-200 outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98]",
               layout === "grid" ? "min-h-28 flex-col justify-between gap-6 p-4 sm:p-5" : "items-center gap-4 px-5 py-4",
               selected ? "border-text bg-surface-muted ring-1 ring-text" : "border-border",
             )}

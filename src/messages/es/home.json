@@ -1,0 +1,212 @@
+{
+  "meta": {
+    "orgArea": "Bangladés"
+  },
+  "hero": {
+    "titleLine1": "Intercambia lo que tienes.",
+    "titleLine2": "Consigue lo que necesitas.",
+    "body": "Publica algo que ya no usas. Nuestra IA encuentra una cadena de personas en la que cada una da un objeto y recibe el que quiere. Sin dinero y sin necesidad de una coincidencia perfecta.",
+    "primaryCta": "Empieza a intercambiar",
+    "secondaryCta": "Cómo funciona",
+    "stageCaption": "Emparejado por IA · Cadena de 3 personas · Daca · Chittagong · Sylhet",
+    "stageNote": "Sin dinero de por medio"
+  },
+  "ring": {
+    "tagline": "Sin dinero. Sin coincidencia perfecta.",
+    "aiMatch": "Coincidencia IA",
+    "chain": "Cadena",
+    "handoffs": "Entregas",
+    "handoffOf": "Entrega {step, number} de {total, number}",
+    "progress": "{done, number}/{total, number}",
+    "gives": "Da: {item}",
+    "wants": "Quiere: {item}",
+    "got": "Recibió: {item}",
+    "sentence": "{giver} le da {item} a {receiver}."
+  },
+  "marketplace": {
+    "eyebrow": "Mercado",
+    "title": "Lo que la gente ofrece ahora.",
+    "body": "Una muestra de objetos publicados para intercambiar. Regístrate y nuestra IA te mostrará en qué cadenas encaja el tuyo.",
+    "cta": "Ver todos los objetos"
+  },
+  "problem": {
+    "eyebrow": "El problema",
+    "title": "Los trueques directos casi nunca encajan.",
+    "body": "Tienes una cámara y quieres una bicicleta. Quien tiene la bicicleta quiere una guitarra. Un trueque 1 a 1 se queda aquí.",
+    "failLabel": "Caso A · Trueque 1 a 1",
+    "failNote": "Lo que cada uno quiere no coincide. No hay trato.",
+    "noMatch": "Sin coincidencia",
+    "successLabel": "Caso B · Cadena de intercambio",
+    "successNote": "Suma a una persona más y todos consiguen lo que quieren.",
+    "aiMatch": "Coincidencia IA",
+    "wants": "Quiere: {item}"
+  },
+  "howItWorks": {
+    "eyebrow": "Cómo funciona",
+    "title": "Tres pasos. Sin dinero.",
+    "steps": {
+      "list": {
+        "title": "Publica",
+        "body": "Añade lo que tienes y lo que quieres. Fotos, estado y zona te llevan un minuto."
+      },
+      "match": {
+        "title": "Coincidencia IA",
+        "body": "Nuestra IA revisa los anuncios y deseos de todos para formar una cadena de 3 a 10 personas en la que nadie se queda sin lo que quiere."
+      },
+      "handoff": {
+        "title": "Entrega",
+        "body": "Todos confirman, entregan su objeto en persona o por mensajería y valoran el intercambio."
+      }
+    }
+  },
+  "chains": {
+    "eyebrow": "Cadenas de intercambio",
+    "title": "Las cadenas llegan más lejos que los trueques.",
+    "body": "Nuestra IA puede unir a muchas personas a la vez y, cuanto más larga es la cadena, más deseos cumple. Aquí tienes una cadena de cinco personas de principio a fin.",
+    "step": "{giver} le pasa {item} a {receiver}.",
+    "complete": "Cadena completada",
+    "done": "Cada uno dio una cosa. Cada uno recibió lo que quería.",
+    "doneLabel": "Listo",
+    "handoffOf": "Entrega {step, number} de {total, number}",
+    "previous": "Entrega anterior",
+    "next": "Siguiente entrega",
+    "restart": "Empezar de nuevo"
+  },
+  "trust": {
+    "eyebrow": "Confianza y seguridad",
+    "title": "Pensado para que cada entrega sea segura.",
+    "body": "Una cadena solo funciona si todos confían en ella. Estas son las reglas que sigue cada intercambio.",
+    "rows": {
+      "verified": {
+        "title": "Perfiles verificados",
+        "body": "Cada miembro confirma su número de teléfono. Verificar tu identidad desbloquea intercambios más grandes."
+      },
+      "score": {
+        "title": "Puntuación de confianza",
+        "body": "Cada intercambio completado y cada valoración construyen una puntuación que los demás ven antes de aceptar."
+      },
+      "lock": {
+        "title": "La cadena se cierra a la vez",
+        "body": "Nada se mueve hasta que cada persona de la cadena ha confirmado su parte."
+      },
+      "help": {
+        "title": "Ayuda si algo sale mal",
+        "body": "Si una entrega falla, nuestro equipo interviene y la cadena se vuelve a emparejar."
+      }
+    },
+    "card": {
+      "scoreLabel": "Puntuación de confianza",
+      "exchanges": "Intercambios",
+      "onTime": "Entregas puntuales",
+      "verified": "Teléfono e identidad verificados",
+      "sample": "Perfil de ejemplo"
+    }
+  },
+  "community": {
+    "eyebrow": "Comunidad",
+    "title": "Habla de tú a tú.",
+    "body": "Cuando nuestra IA te conecta con alguien de tu cadena, se abre un chat privado solo para ustedes dos. Haz preguntas, comparte fotos y acuerda la entrega.",
+    "points": {
+      "chat": {
+        "title": "Chat privado 1:1",
+        "body": "Solo se abre cuando ya hay conexión: tú y tu compañero de intercambio."
+      },
+      "hubs": {
+        "title": "Puntos de encuentro locales",
+        "body": "Queda en lugares públicos de tu ciudad, indicados en la app."
+      },
+      "courier": {
+        "title": "Entregas por mensajería",
+        "body": "Los enlaces a larga distancia se envían con seguimiento."
+      }
+    },
+    "chat": {
+      "label": "Chat de ejemplo",
+      "connectionsLabel": "Conexiones",
+      "unread": "Sin leer",
+      "connections": {
+        "them": {
+          "preview": "Tú: El sábado a las 4 me va bien.",
+          "role": "Recibe tu cámara"
+        },
+        "courier": {
+          "preview": "La bicicleta sale mañana por mensajería.",
+          "role": "Te envía una bicicleta"
+        }
+      },
+      "headerStatus": "Conectados por IA · recibe tu cámara",
+      "aiChip": "Coincidencia IA",
+      "contextLabel": "Tú das",
+      "contextItem": "Cámara sin espejo",
+      "composer": "Escribe a {name}…",
+      "condition": "Como nueva",
+      "messages": {
+        "connected": "Conectados por IA: le das tu cámara a {them}.",
+        "hi": "¡Hola, {you}! Me hace mucha ilusión la cámara. ¿Es la que tiene dos objetivos?",
+        "lenses": "Sí, y además la correa original.",
+        "marks": "¿Tiene alguna marca o rasguño que deba saber?",
+        "scuff": "Solo un pequeño roce en la correa. Los dos objetivos están impecables.",
+        "meet": "Perfecto. ¿Quedamos el sábado en el punto de encuentro de Dhanmondi?",
+        "time": "El sábado a las 4 me va bien.",
+        "confirmed": "Ambos confirmaron. Entrega programada."
+      },
+      "proposal": {
+        "title": "Entrega",
+        "when": "Sáb 16:00 · Punto de encuentro de Dhanmondi",
+        "what": "Cámara sin espejo · {you} → {them}"
+      }
+    }
+  },
+  "faq": {
+    "eyebrow": "Preguntas frecuentes",
+    "title": "Tus dudas, resueltas.",
+    "body": "Todo lo que la gente suele preguntar antes de su primer intercambio.",
+    "contactLabel": "¿Te queda alguna duda?",
+    "contactCta": "Escríbenos",
+    "items": {
+      "free": {
+        "q": "¿exchange-bd es realmente gratis?",
+        "a": "Sí. Publicar objetos, recibir coincidencias y completar intercambios es gratis. Tampoco hay dinero entre los miembros: das un objeto y recibes otro."
+      },
+      "ai": {
+        "q": "¿Cómo decide la IA quién entra en mi cadena?",
+        "a": "Nuestra IA mira lo que todos tienen y quieren, junto con la categoría, el estado y la zona de entrega, y forma la cadena más corta en la que se cumplen todos los deseos. Siempre ves la cadena completa antes de aceptar nada."
+      },
+      "decline": {
+        "q": "¿Puedo rechazar una coincidencia?",
+        "a": "Sí. Nada es definitivo hasta que cada persona de la cadena confirma. Si la rechazas, nuestra IA busca otra cadena para ti y vuelve a emparejar a los demás."
+      },
+      "noShow": {
+        "q": "¿Y si alguien no entrega su objeto?",
+        "a": "Las cadenas solo se cierran cuando todos han confirmado, y cada miembro tiene un teléfono verificado. Si una entrega falla, avísanos y nuestro equipo interviene mientras el resto de la cadena se vuelve a emparejar. Quien no cumple pierde puntuación de confianza y puede ser expulsado."
+      },
+      "time": {
+        "q": "¿Cuánto se tarda en encontrar una cadena?",
+        "a": "Depende de lo que publiques y de lo que quieras. Las categorías populares en ciudades grandes suelen encajar antes; los objetos poco comunes pueden tardar más. Te avisaremos en cuanto nuestra IA encuentre una cadena."
+      },
+      "inPerson": {
+        "q": "¿Tengo que quedar en persona?",
+        "a": "No. La mayoría de las entregas se hacen en puntos de encuentro públicos de tu ciudad, pero si la cadena cruza ciudades puedes enviar tu objeto por mensajería con seguimiento. Tú eliges con qué te sientes cómodo."
+      },
+      "courier": {
+        "q": "¿Quién paga la mensajería?",
+        "a": "Cada persona paga el envío de su propio objeto, así los costes se equilibran en la cadena. Verás el coste estimado antes de confirmar."
+      },
+      "banned": {
+        "q": "¿Qué no puedo publicar?",
+        "a": "Nada ilegal, peligroso o falsificado, como armas, drogas, medicamentos, comida, animales vivos u objetos robados. Los objetos deben ser tuyos y coincidir con su descripción y fotos."
+      },
+      "region": {
+        "q": "¿Solo está disponible en Bangladés?",
+        "a": "De momento, sí. Empezamos con puntos de encuentro en Daca, Chittagong, Sylhet, Khulna y Rajshahi, y abriremos más ciudades y países a medida que crezca la comunidad."
+      }
+    }
+  },
+  "finalCta": {
+    "label": "Unirse es gratis",
+    "chip": "Coincidencia IA lista",
+    "title": "Tu próximo intercambio ya te está esperando.",
+    "body": "Crea una cuenta, publica un objeto y descubre en qué cadenas encajas.",
+    "cta": "Empieza a intercambiar"
+  }
+}

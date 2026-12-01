@@ -8,8 +8,11 @@ export function Segmented<T extends string>({
   value,
   onChange,
   label,
+  labelOf = (o) => o,
 }: {
   options: readonly T[];
+  /** Display text for a stored value (e.g. a translated condition). */
+  labelOf?: (value: T) => string;
   value: T | null;
   onChange: (value: T) => void;
   label: string;
@@ -26,11 +29,11 @@ export function Segmented<T extends string>({
             aria-checked={selected}
             onClick={() => onChange(o)}
             className={cn(
-              "h-11 cursor-pointer rounded-full border text-subhead-strong transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-brand active:scale-[0.98]",
+              "min-h-11 cursor-pointer rounded-full border px-3 py-1.5 text-subhead-strong transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-brand active:scale-[0.98]",
               selected ? "border-primary bg-primary text-on-primary" : "border-border bg-surface text-text",
             )}
           >
-            {o}
+            {labelOf(o)}
           </button>
         );
       })}

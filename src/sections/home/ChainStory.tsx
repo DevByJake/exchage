@@ -2,33 +2,40 @@
 
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { useInView } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { ChainRing } from "@/components/shared/ChainRing";
 import { Button } from "@/components/ui/button";
-import { chains } from "@/constant/home-content";
 import { longChain } from "@/constant/mock-items";
+import { resolveChain } from "@/lib/mock-copy";
 import { cn } from "@/lib/utils";
 
 const n = longChain.length;
-const steps = [
-  ...longChain.map((node, i) => {
-    const receiver = longChain[(i + 1) % n];
-    return chains.stepLabel(node.user.name, node.gives.title, receiver.user.name);
-  }),
-  chains.done,
-];
 
 /** Scroll-driven on desktop (sticky ring + steps), stepper on mobile (MASTER.md §5 #5). */
 export function ChainStory() {
+  const t = useTranslations("home.chains");
+  const tm = useTranslations("marketplace");
+  const locale = useLocale();
   const [active, setActive] = useState(0);
+  const nodes = useMemo(() => resolveChain(tm, longChain), [tm]);
+  const steps = useMemo(
+    () => [
+      ...nodes.map((node, i) =>
+        t("step", { giver: node.user.name, item: node.gives.title.toLocaleLowerCase(locale), receiver: nodes[(i + 1) % n].user.name }),
+      ),
+      t("done"),
+    ],
+    [nodes, t, locale],
+  );
 
   return (
     <>
       {/* desktop */}
       <div className="hidden lg:grid lg:grid-cols-[1.35fr_1fr] lg:gap-16">
         <div className="sticky top-28 h-fit py-8">
-          <ChainRing nodes={longChain} step={active} completeLabel={chains.complete} />
+          <ChainRing nodes={nodes} step={active} completeLabel={t("complete")} />
         </div>
         <ol className="py-[18vh]">
           {steps.map((text, i) => (
@@ -39,10 +46,10 @@ export function ChainStory() {
 
       {/* mobile */}
       <div className="lg:hidden">
-        <ChainRing nodes={longChain} step={active} completeLabel={chains.complete} />
-        <div className="mt-8 rounded-card border border-border bg-surface p-5">
+        <ChainRing nodes={nodes} step={active} completeLabel={t("complete")} />
+        <div className="relative bolts mt-8 rounded-card border border-border bg-surface p-5">
           <p className="text-subhead-strong text-text-tertiary">
-            {active < n ? `Hand-off ${active + 1} of ${n}` : "Done"}
+            {active < n ? t("handoffOf", { step: active + 1, total: n }) : t("doneLabel")}
           </p>
           <p
             className={cn(
@@ -67,7 +74,7 @@ export function ChainStory() {
               <Button
                 variant="secondary"
                 size="icon"
-                aria-label="Previous hand-off"
+                aria-label={t("previous")}
                 disabled={active === 0}
                 onClick={() => setActive((a) => Math.max(0, a - 1))}
               >
@@ -75,7 +82,7 @@ export function ChainStory() {
               </Button>
               <Button
                 size="icon"
-                aria-label={active === n ? "Start again" : "Next hand-off"}
+                aria-label={active === n ? t("restart") : t("next")}
                 onClick={() => setActive((a) => (a >= n ? 0 : a + 1))}
               >
                 <ArrowRight strokeWidth={1.75} />
@@ -99,6 +106,7 @@ function StepBlock({
   active: boolean;
   onEnter: (i: number) => void;
 }) {
+  const t = useTranslations("home.chains");
   const ref = useRef<HTMLLIElement>(null);
   const inView = useInView(ref, { margin: "-45% 0px -45% 0px" });
   const isDone = index === n;
@@ -110,7 +118,7 @@ function StepBlock({
   return (
     <li ref={ref} className="flex min-h-[38vh] items-center">
       <div className={cn("transition-opacity duration-250", active ? "opacity-100" : "opacity-35")}>
-        <p className="text-body-strong text-text-tertiary">{isDone ? "Done" : `Hand-off ${index + 1} of ${n}`}</p>
+        <p className="text-body-strong text-text-tertiary">{isDone ? t("doneLabel") : t("handoffOf", { step: index + 1, total: n })}</p>
         <p className={cn("mt-4 flex items-start gap-3 text-headline text-balance", isDone ? "text-success-text" : "text-text")}>
           {isDone && <Check className="mt-1.5 size-8 shrink-0" strokeWidth={2.25} />}
           {text}

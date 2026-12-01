@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "list": "Solicitudes",
+    "new": "Nueva solicitud",
+    "detail": "Solicitud"
+  },
+  "status": {
+    "waiting_for_link": "Abierta",
+    "linked": "Enlazada",
+    "expired": "Vencida",
+    "cancelled": "Cancelada"
+  },
+  "list": {
+    "eyebrow": "Solicitudes",
+    "title": "Tus solicitudes",
+    "body": "Lo que ofreces y lo que quieres. Nuestra IA une las solicitudes abiertas en cadenas.",
+    "newRequest": "Nueva solicitud",
+    "tabsLabel": "Filtrar solicitudes",
+    "tabs": {
+      "all": "Todas",
+      "waiting_for_link": "Abiertas",
+      "linked": "Enlazadas",
+      "expired": "Vencidas"
+    },
+    "empty": {
+      "title": "No hay solicitudes aquí",
+      "hint": "Crea una solicitud y nuestra IA empezará a buscar una cadena."
+    }
+  },
+  "card": {
+    "offers": "Ofrece",
+    "wants": "Quiere",
+    "paused": "En pausa",
+    "expires": "Vence {when}",
+    "radius": "A menos de {km, number} km"
+  },
+  "form": {
+    "offer": "Qué ofreces",
+    "offerPlaceholder": "p. ej. Cámara sin espejo con dos objetivos",
+    "want": "Qué quieres a cambio",
+    "wantPlaceholder": "p. ej. Bicicleta de carretera, talla M",
+    "description": "Detalles",
+    "descriptionHint": "Opcional. Estado, cuándo estás disponible o cualquier dato útil.",
+    "location": "Zona de entrega",
+    "hubMode": "Elige un punto de encuentro",
+    "gpsMode": "Usar mi ubicación",
+    "gpsUsing": "Usando tu ubicación actual",
+    "gpsUsingAt": "Usando tu ubicación actual ({lat}, {lng})",
+    "gpsLocating": "Buscando tu ubicación…",
+    "gpsDenied": "No pudimos obtener tu ubicación. Elige un punto de encuentro.",
+    "radius": "Radio de búsqueda",
+    "radiusValue": "{km, number} km",
+    "create": "Crear solicitud",
+    "creating": "Creando",
+    "save": "Guardar cambios",
+    "saving": "Guardando",
+    "created": "Solicitud creada. Nuestra IA está buscando coincidencias.",
+    "saved": "Solicitud actualizada. La búsqueda vuelve a empezar."
+  },
+  "detail": {
+    "back": "Todas las solicitudes",
+    "edit": "Editar",
+    "editTitle": "Editar solicitud",
+    "pause": "Pausar",
+    "resume": "Reanudar",
+    "renew": "Renovar",
+    "delete": "Eliminar",
+    "paused": "Solicitud en pausa. No se buscarán coincidencias hasta que la reanudes.",
+    "resumed": "Solicitud reanudada. La búsqueda vuelve a empezar.",
+    "renewed": "Solicitud renovada.",
+    "deleted": "Solicitud eliminada.",
+    "deleteTitle": "¿Eliminar esta solicitud?",
+    "deleteBody": "Dejará de participar en la búsqueda. No se puede deshacer.",
+    "linkedNote": "Esta solicitud forma parte de un enlace, así que no se puede editar ni eliminar.",
+    "notFound": {
+      "title": "Solicitud no encontrada",
+      "hint": "Es posible que se haya eliminado."
+    }
+  },
+  "matches": {
+    "eyebrow": "Coincidencias de la IA",
+    "title": "Cadenas posibles",
+    "running": "Nuestra IA está buscando coincidencias para tu solicitud…",
+    "none": {
+      "title": "Aún no hay cadenas",
+      "hint": "Te avisaremos en cuanto se forme una. Cuanto mayor sea el radio, más coincidencias."
+    },
+    "paused": "Esta solicitud está en pausa, así que no se buscan coincidencias.",
+    "closed": "Solo se buscan coincidencias para solicitudes abiertas.",
+    "score": "{pct, number} % de coincidencia",
+    "you": "Tú",
+    "gives": "da <b>{offer}</b> a {to}",
+    "toYou": "ti",
+    "nearby": "cerca",
+    "km": "{km, number} km",
+    "create": "Crear enlace",
+    "createTitle": "Crear un enlace",
+    "createBody": "Todas las personas de esta cadena recibirán un aviso y se abrirá un chat de grupo.",
+    "nameLabel": "Nombre del enlace",
+    "nameDefault": "Intercambio con {names}",
+    "confirm": "Crear enlace",
+    "created": "Enlace creado.",
+    "types": {
+      "entry": "Cadena",
+      "surprise": "Sorpresa",
+      "empty": "Oferta abierta"
+    }
+  },
+  "validation": {
+    "offerRequired": "Cuenta qué ofreces",
+    "wantRequired": "Cuenta qué quieres",
+    "max500": "Usa menos de 500 caracteres",
+    "max1000": "Usa menos de 1000 caracteres",
+    "nameRequired": "Ponle un nombre a este enlace",
+    "max100": "Usa menos de 100 caracteres"
+  }
+}

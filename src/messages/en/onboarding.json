@@ -1,0 +1,190 @@
+{
+  "meta": {
+    "title": "Sign up",
+    "description": "Describe one item, watch our AI build the chain it fits into, then create your free exchange-bd account."
+  },
+  "chrome": {
+    "questions": "Questions?",
+    "exit": "Exit",
+    "back": "Back",
+    "next": "Next",
+    "getStarted": "Get started",
+    "createAccount": "Create account",
+    "creating": "Creating account",
+    "verify": "Verify",
+    "verifying": "Verifying",
+    "restored": "Welcome back. We picked up where you left off.",
+    "photoAgain": "Please add your photo again. Uploaded photos can't be kept after a reload.",
+    "stepOf": "Step {phase}",
+    "progress": "Sign-up progress"
+  },
+  "roadmap": {
+    "title": "It's easy to start exchanging",
+    "phases": {
+      "have": {
+        "title": "Tell us what you have",
+        "body": "Pick a category, add a photo and a short title for something you no longer use."
+      },
+      "want": {
+        "title": "Tell us what you want",
+        "body": "Choose what you'd like in return and where you can hand off."
+      },
+      "chain": {
+        "title": "Meet your chain",
+        "body": "Watch our AI build a chain around your item, then create an account to lock it in."
+      }
+    }
+  },
+  "intros": {
+    "have": {
+      "title": "Tell us what you have",
+      "body": "In this step, you'll describe one item you'd like to exchange. A clear photo and an honest title help people say yes."
+    },
+    "want": {
+      "title": "Tell us what you want",
+      "body": "Next, tell us what you'd like in return and where you can meet. The more specific, the better the match."
+    },
+    "chain": {
+      "title": "Meet your chain",
+      "body": "Now the fun part. Our AI puts your item into a chain and shows you how everyone gets what they want."
+    }
+  },
+  "category": {
+    "title": "Which of these best describes your item?"
+  },
+  "details": {
+    "title": "Add a photo and a title",
+    "body": "One good photo is enough for now. You can add more later.",
+    "upload": "Upload a photo",
+    "uploadHint": "JPG, PNG or WebP, up to 10 MB",
+    "replace": "Replace photo",
+    "remove": "Remove",
+    "orSample": "No photo handy? Use a sample",
+    "tooBig": "That file is over 10 MB. Try a smaller photo.",
+    "notImage": "That doesn't look like an image file.",
+    "titleLabel": "Title",
+    "titlePlaceholder": "e.g. Mirrorless camera with two lenses",
+    "count": "{count, number}/{max, number}",
+    "yourItem": "Your item",
+    "conditionLabel": "Condition",
+    "conditions": {
+      "new": "New",
+      "likeNew": "Like new",
+      "good": "Good",
+      "fair": "Fair"
+    }
+  },
+  "want": {
+    "title": "What would you like in return?",
+    "specificLabel": "Anything specific?",
+    "specificOptional": "Optional",
+    "specificPlaceholder": "e.g. Road bicycle, size M",
+    "suggestions": {
+      "electronics": {
+        "headphones": "Headphones",
+        "smartwatch": "Smartwatch",
+        "keyboard": "Keyboard",
+        "speaker": "Speaker"
+      },
+      "books": {
+        "novels": "Novels",
+        "textbooks": "Textbooks",
+        "comics": "Comics",
+        "poetry": "Poetry"
+      },
+      "sports": {
+        "football": "Football",
+        "runningShoes": "Running shoes",
+        "bicycle": "Bicycle",
+        "backpack": "Backpack"
+      },
+      "music": {
+        "guitar": "Guitar",
+        "ukulele": "Ukulele",
+        "speaker": "Speaker",
+        "keyboard": "Keyboard"
+      },
+      "home": {
+        "lamp": "Lamp",
+        "plant": "Plant",
+        "stool": "Stool",
+        "desk": "Desk"
+      }
+    }
+  },
+  "location": {
+    "title": "Where can you hand off?",
+    "body": "Most chains close inside one city. Pick the hub closest to you.",
+    "courierLabel": "Courier is fine for long distance",
+    "courierHint": "Lets us include people from other cities in your chain."
+  },
+  "matching": {
+    "badge": "AI",
+    "title": "Our AI is finding your chain",
+    "scanning": "Scanning listings for people who want your {item}",
+    "finding": "Finding someone with {want}",
+    "closing": "Closing the loop",
+    "itemFallback": "item",
+    "wantCategory": "something in {category}",
+    "wantFallback": "what you want"
+  },
+  "chain": {
+    "title": "Our AI found a chain for you",
+    "body": "Here's how a 3-person chain could work with your item.",
+    "you": "You",
+    "youGive": "You give your {item} to {receiver}",
+    "handoff": "{giver} gives {item} to {receiver}",
+    "youReceive": "You get {item} from {giver}",
+    "complete": "Everyone's happy",
+    "note": "Preview built from sample listings. Create an account to see real matches."
+  },
+  "account": {
+    "title": "Create your account to lock in this chain",
+    "or": "or",
+    "name": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "terms": "I agree to the Terms and Privacy Policy",
+    "haveAccount": "Already have an account?",
+    "login": "Log in",
+    "for": "in exchange for"
+  },
+  "success": {
+    "title": "Welcome, {name}.",
+    "body": "Your account is ready. Here's what's happening with your listing right now.",
+    "cta": "Back to home",
+    "listing": {
+      "publishing": "Publishing your listing",
+      "live": "Listing live: {offer}",
+      "failed": "We couldn't publish your listing",
+      "retry": "Try again",
+      "edit": "Edit listing"
+    },
+    "editor": {
+      "title": "Edit your listing",
+      "offerLabel": "What you're offering",
+      "conditionLabel": "Condition",
+      "wantLabel": "What you want in return",
+      "submit": "Publish listing",
+      "cancel": "Cancel",
+      "offerTooShort": "Use at least 3 characters",
+      "wantRequired": "Tell us what you'd like in return"
+    },
+    "matching": {
+      "running": "Our AI is matching your listing",
+      "found": "{count, plural, one {# possible chain found} other {# possible chains found}}",
+      "none": "No chains yet. We'll notify you as soon as one forms.",
+      "slow": "Still matching. We'll notify you when it's done.",
+      "stopped": "Matching is paused for this listing.",
+      "failed": "We couldn't check matches right now. We'll notify you when they're ready."
+    }
+  },
+  "listing": {
+    "offerWithCondition": "{title} ({condition})",
+    "wantCategory": "{category} item",
+    "category": "Category: {category}.",
+    "condition": "Condition: {condition}.",
+    "handoff": "Hand-off around {hub}.",
+    "handoffCourier": "Hand-off around {hub}; courier is fine for long distance."
+  }
+}

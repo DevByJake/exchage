@@ -1,31 +1,38 @@
 import { ArrowUpRight, Mail } from "lucide-react";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { faq } from "@/constant/home-content";
 import { site } from "@/constant/site";
+import { getFaqItems } from "@/lib/server/public-content";
 import { FaqAccordion } from "./FaqAccordion";
 
-// FAQPage structured data, built from the same copy the user sees.
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faq.items.map((item) => ({
-    "@type": "Question",
-    name: item.q,
-    acceptedAnswer: { "@type": "Answer", text: item.a },
-  })),
-};
+/**
+ * FAQ (MASTER.md §5 #10): sticky heading left, accordion right. Questions come
+ * from the backend (ISR) with our copy as the fallback; JSON-LD uses the same items.
+ */
+export async function FaqSection() {
+  const locale = await getLocale();
+  const faq = await getTranslations("home.faq");
+  const items = await getFaqItems(locale);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: locale,
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
 
-/** FAQ (MASTER.md §5 #10): sticky heading left, accordion right. */
-export function FaqSection() {
   return (
     <Section id="faq" aria-labelledby="faq-title">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <SectionHeading id="faq-title" eyebrow={faq.eyebrow} title={faq.title} body={faq.body} />
+          <SectionHeading id="faq-title" eyebrow={faq("eyebrow")} title={faq("title")} body={faq("body")} />
 
           {/* contact: double-ring link */}
           <a
@@ -37,15 +44,15 @@ export function FaqSection() {
                 <Mail className="size-4" strokeWidth={1.75} />
               </span>
               <span>
-                <span className="block font-mono text-micro text-text-tertiary uppercase">{faq.contactLabel}</span>
-                <span className="mt-0.5 block text-body-strong text-text">{faq.contactCta}</span>
+                <span className="block font-mono text-micro text-text-tertiary uppercase">{faq("contactLabel")}</span>
+                <span className="mt-0.5 block text-body-strong text-text">{faq("contactCta")}</span>
               </span>
               <ArrowUpRight className="ml-2 size-4 text-text-tertiary" strokeWidth={1.75} />
             </span>
           </a>
         </div>
 
-        <FaqAccordion />
+        <FaqAccordion items={items} />
       </div>
     </Section>
   );

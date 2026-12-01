@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
@@ -21,11 +22,18 @@ function FieldLabel({ className, ...props }: React.ComponentProps<"label">) {
   return <label className={cn("mb-2 block text-subhead-strong text-text", className)} {...props} />;
 }
 
+/**
+ * Field error. Zod schemas use message *keys* (e.g. "auth.validation.emailInvalid")
+ * so they stay static; this translates a key at render time, so errors follow
+ * the language switch (MASTER.md §4d). Plain text (e.g. from the backend) passes through.
+ */
 function FieldError({ id, children }: { id?: string; children?: React.ReactNode }) {
+  const t = useTranslations();
   if (!children) return null;
+  const key = typeof children === "string" ? (children as Parameters<typeof t>[0]) : null;
   return (
     <p id={id} role="alert" className="mt-1.5 text-caption text-danger">
-      {children}
+      {key && t.has(key) ? t(key) : children}
     </p>
   );
 }

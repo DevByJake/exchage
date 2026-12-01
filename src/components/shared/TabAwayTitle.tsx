@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 
 import { site } from "@/constant/site";
@@ -9,16 +10,19 @@ import { site } from "@/constant/site";
  * is restored when they return (MASTER.md §4b). Renders nothing.
  */
 export function TabAwayTitle() {
+  const t = useTranslations("layout");
+  const awayTitle = t("tabAway", { name: site.name });
+
   useEffect(() => {
     let saved: string | null = null;
 
     const onVisibility = () => {
       if (document.hidden) {
         saved = document.title;
-        document.title = site.tabAwayTitle;
+        document.title = awayTitle;
       } else if (saved !== null) {
         // Only restore if nothing else changed the title while we were away.
-        if (document.title === site.tabAwayTitle) document.title = saved;
+        if (document.title === awayTitle) document.title = saved;
         saved = null;
       }
     };
@@ -26,9 +30,9 @@ export function TabAwayTitle() {
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
       document.removeEventListener("visibilitychange", onVisibility);
-      if (saved !== null && document.title === site.tabAwayTitle) document.title = saved;
+      if (saved !== null && document.title === awayTitle) document.title = saved;
     };
-  }, []);
+  }, [awayTitle]);
 
   return null;
 }

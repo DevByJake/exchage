@@ -1,0 +1,26 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "requests": "Requests",
+    "bonds": "Bond links",
+    "messages": "Messages",
+    "notifications": "Notifications",
+    "saved": "Saved",
+    "profile": "Profile",
+    "settings": "Settings"
+  },
+  "account": {
+    "openMenu": "Open account menu",
+    "dashboard": "Dashboard",
+    "logout": "Log out",
+    "loggedOut": "You're logged out."
+  },
+  "shell": {
+    "navigation": "App navigation",
+    "newCount": "({count, number} new)"
+  },
+  "bell": {
+    "label": "Notifications",
+    "labelUnseen": "Notifications, {count, number} unseen"
+  }
+}

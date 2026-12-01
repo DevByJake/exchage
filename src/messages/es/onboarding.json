@@ -1,0 +1,190 @@
+{
+  "meta": {
+    "title": "Registrarse",
+    "description": "Describe un objeto, mira cómo nuestra IA arma la cadena en la que encaja y crea tu cuenta gratuita de exchange-bd."
+  },
+  "chrome": {
+    "questions": "¿Dudas?",
+    "exit": "Salir",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "getStarted": "Empezar",
+    "createAccount": "Crear cuenta",
+    "creating": "Creando cuenta",
+    "verify": "Verificar",
+    "verifying": "Verificando",
+    "restored": "Hola de nuevo. Seguimos donde lo dejaste.",
+    "photoAgain": "Vuelve a añadir tu foto. Las fotos subidas no se conservan al recargar.",
+    "stepOf": "Paso {phase}",
+    "progress": "Progreso del registro"
+  },
+  "roadmap": {
+    "title": "Empezar a intercambiar es fácil",
+    "phases": {
+      "have": {
+        "title": "Cuéntanos qué tienes",
+        "body": "Elige una categoría y añade una foto y un título breve de algo que ya no uses."
+      },
+      "want": {
+        "title": "Cuéntanos qué quieres",
+        "body": "Elige qué te gustaría a cambio y dónde puedes hacer la entrega."
+      },
+      "chain": {
+        "title": "Conoce tu cadena",
+        "body": "Mira cómo nuestra IA arma una cadena con tu objeto y crea una cuenta para asegurarla."
+      }
+    }
+  },
+  "intros": {
+    "have": {
+      "title": "Cuéntanos qué tienes",
+      "body": "En este paso describirás un objeto que quieras intercambiar. Una foto clara y un título honesto ayudan a que la gente diga que sí."
+    },
+    "want": {
+      "title": "Cuéntanos qué quieres",
+      "body": "Ahora dinos qué te gustaría a cambio y dónde puedes quedar. Cuanto más concreto, mejor será la coincidencia."
+    },
+    "chain": {
+      "title": "Conoce tu cadena",
+      "body": "Ahora viene lo bueno. Nuestra IA coloca tu objeto en una cadena y te muestra cómo todos consiguen lo que quieren."
+    }
+  },
+  "category": {
+    "title": "¿Cuál describe mejor tu objeto?"
+  },
+  "details": {
+    "title": "Añade una foto y un título",
+    "body": "Con una buena foto basta por ahora. Puedes añadir más después.",
+    "upload": "Subir una foto",
+    "uploadHint": "JPG, PNG o WebP, hasta 10 MB",
+    "replace": "Cambiar foto",
+    "remove": "Quitar",
+    "orSample": "¿No tienes foto a mano? Usa una de ejemplo",
+    "tooBig": "El archivo supera los 10 MB. Prueba con una foto más pequeña.",
+    "notImage": "Ese archivo no parece una imagen.",
+    "titleLabel": "Título",
+    "titlePlaceholder": "p. ej., cámara sin espejo con dos objetivos",
+    "count": "{count, number}/{max, number}",
+    "yourItem": "Tu objeto",
+    "conditionLabel": "Estado",
+    "conditions": {
+      "new": "Nuevo",
+      "likeNew": "Como nuevo",
+      "good": "Bueno",
+      "fair": "Aceptable"
+    }
+  },
+  "want": {
+    "title": "¿Qué te gustaría a cambio?",
+    "specificLabel": "¿Algo en concreto?",
+    "specificOptional": "Opcional",
+    "specificPlaceholder": "p. ej., bicicleta de carretera, talla M",
+    "suggestions": {
+      "electronics": {
+        "headphones": "Auriculares",
+        "smartwatch": "Reloj inteligente",
+        "keyboard": "Teclado",
+        "speaker": "Altavoz"
+      },
+      "books": {
+        "novels": "Novelas",
+        "textbooks": "Libros de texto",
+        "comics": "Cómics",
+        "poetry": "Poesía"
+      },
+      "sports": {
+        "football": "Balón de fútbol",
+        "runningShoes": "Zapatillas de running",
+        "bicycle": "Bicicleta",
+        "backpack": "Mochila"
+      },
+      "music": {
+        "guitar": "Guitarra",
+        "ukulele": "Ukelele",
+        "speaker": "Altavoz",
+        "keyboard": "Teclado"
+      },
+      "home": {
+        "lamp": "Lámpara",
+        "plant": "Planta",
+        "stool": "Taburete",
+        "desk": "Escritorio"
+      }
+    }
+  },
+  "location": {
+    "title": "¿Dónde puedes hacer la entrega?",
+    "body": "La mayoría de las cadenas se cierran dentro de una ciudad. Elige el punto de encuentro más cercano.",
+    "courierLabel": "Acepto mensajería para largas distancias",
+    "courierHint": "Así podemos incluir en tu cadena a personas de otras ciudades."
+  },
+  "matching": {
+    "badge": "IA",
+    "title": "Nuestra IA está buscando tu cadena",
+    "scanning": "Buscando anuncios de personas que quieran: {item}",
+    "finding": "Buscando a alguien que tenga: {want}",
+    "closing": "Cerrando el círculo",
+    "itemFallback": "tu objeto",
+    "wantCategory": "algo de {category}",
+    "wantFallback": "lo que quieres"
+  },
+  "chain": {
+    "title": "Nuestra IA encontró una cadena para ti",
+    "body": "Así podría funcionar una cadena de 3 personas con tu objeto.",
+    "you": "Tú",
+    "youGive": "Das «{item}» a {receiver}",
+    "handoff": "{giver} da «{item}» a {receiver}",
+    "youReceive": "Recibes «{item}» de {giver}",
+    "complete": "Todos contentos",
+    "note": "Vista previa creada con anuncios de ejemplo. Crea una cuenta para ver coincidencias reales."
+  },
+  "account": {
+    "title": "Crea tu cuenta para asegurar esta cadena",
+    "or": "o",
+    "name": "Nombre completo",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "terms": "Acepto los Términos y la Política de privacidad",
+    "haveAccount": "¿Ya tienes cuenta?",
+    "login": "Iniciar sesión",
+    "for": "a cambio de"
+  },
+  "success": {
+    "title": "Te damos la bienvenida, {name}.",
+    "body": "Tu cuenta está lista. Esto es lo que está pasando ahora con tu anuncio.",
+    "cta": "Volver al inicio",
+    "listing": {
+      "publishing": "Publicando tu anuncio",
+      "live": "Anuncio publicado: {offer}",
+      "failed": "No pudimos publicar tu anuncio",
+      "retry": "Reintentar",
+      "edit": "Editar anuncio"
+    },
+    "editor": {
+      "title": "Edita tu anuncio",
+      "offerLabel": "Lo que ofreces",
+      "conditionLabel": "Estado",
+      "wantLabel": "Lo que quieres a cambio",
+      "submit": "Publicar anuncio",
+      "cancel": "Cancelar",
+      "offerTooShort": "Usa al menos 3 caracteres",
+      "wantRequired": "Dinos qué te gustaría a cambio"
+    },
+    "matching": {
+      "running": "Nuestra IA está buscando coincidencias para tu anuncio",
+      "found": "{count, plural, one {Se encontró # cadena posible} other {Se encontraron # cadenas posibles}}",
+      "none": "Aún no hay cadenas. Te avisaremos en cuanto se forme una.",
+      "slow": "Seguimos buscando. Te avisaremos cuando termine.",
+      "stopped": "La búsqueda de coincidencias está en pausa para este anuncio.",
+      "failed": "No pudimos comprobar las coincidencias ahora. Te avisaremos cuando estén listas."
+    }
+  },
+  "listing": {
+    "offerWithCondition": "{title} ({condition})",
+    "wantCategory": "Artículo de {category}",
+    "category": "Categoría: {category}.",
+    "condition": "Estado: {condition}.",
+    "handoff": "Entrega en la zona de {hub}.",
+    "handoffCourier": "Entrega en la zona de {hub}; acepto mensajería para largas distancias."
+  }
+}

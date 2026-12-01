@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "title": "Dashboard"
+  },
+  "greeting": "Hi, {name}.",
+  "greetingAnon": "Hi there.",
+  "body": "Here's what's happening with your exchanges.",
+  "tiles": {
+    "requests": "Open requests",
+    "bonds": "Active bond links",
+    "messages": "Unread messages",
+    "notifications": "New notifications"
+  },
+  "recentRequests": "Recent requests",
+  "activeBonds": "Active bond links",
+  "viewAll": "View all",
+  "noRequests": {
+    "title": "No requests yet",
+    "hint": "Tell us what you have and what you want."
+  },
+  "noBonds": {
+    "title": "No active bond links",
+    "hint": "Create one from a request's matches."
+  }
+}

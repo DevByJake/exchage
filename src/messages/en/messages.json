@@ -1,0 +1,85 @@
+{
+  "metaTitle": "Messages",
+  "title": "Messages",
+  "search": "Search conversations",
+  "filtersLabel": "Filter conversations",
+  "filters": {
+    "all": "All",
+    "direct": "Direct",
+    "bonds": "Bond links",
+    "groups": "Groups"
+  },
+  "empty": {
+    "title": "No conversations yet",
+    "hint": "Chats open when you create a bond link or message a member."
+  },
+  "pick": {
+    "title": "Pick a conversation",
+    "hint": "Choose a chat on the left to start messaging."
+  },
+  "notFound": {
+    "title": "Conversation not found",
+    "hint": "It may have been removed, or it's further down your list."
+  },
+  "noMessages": "No messages yet. Say hello!",
+  "loadOlder": "Load older messages",
+  "composer": "Write a message…",
+  "send": "Send",
+  "attach": "Attach files",
+  "attachments": "Attachments",
+  "removeFile": "Remove {name}",
+  "readOnly": "This bond link was canceled, so the chat is read-only.",
+  "typing": "{count, plural, one {{name} is typing…} other {Several people are typing…}}",
+  "someone": "Someone",
+  "online": "Online",
+  "members": "{count, plural, one {# member} other {# members}}",
+  "seen": "Seen",
+  "sent": "Sent",
+  "deleted": "Message deleted",
+  "deleteMessage": "Delete message",
+  "deleteTitle": "Delete this message?",
+  "deleteBody": "It will be removed for everyone.",
+  "back": "All conversations",
+  "conversationInfo": "Conversation info",
+  "newGroup": "New group",
+  "groupName": "Group name",
+  "groupMembers": "Members",
+  "groupMembersHint": "Pick at least 2 people you've chatted with.",
+  "noCandidates": "Message a few members first, then you can add them to a group.",
+  "createGroup": "Create group",
+  "groupCreated": "Group created",
+  "groupInfo": "Group info",
+  "groupUpdated": "Group updated",
+  "rename": "Save name",
+  "groupPhoto": "Group photo",
+  "addMember": "Add member",
+  "chooseMember": "Choose someone",
+  "memberAdded": "Member added",
+  "memberRemoved": "{name} removed",
+  "you": "(you)",
+  "sharedMedia": "Shared media",
+  "noMedia": "Nothing shared yet.",
+  "viewBond": "View bond link",
+  "viewProfile": "View profile",
+  "tooManyFiles": "Up to 5 images, 1 video and 2 PDFs per message.",
+  "fileTooBig": "Files must be under 50 MB.",
+  "uploading": "Uploading…",
+  "attachment": "Attachment",
+  "fallbackTitle": {
+    "direct": "Direct message",
+    "bond": "Bond link",
+    "group": "Group"
+  },
+  "preview": {
+    "none": "No messages yet",
+    "deleted": "Message deleted",
+    "you": "You: {text}",
+    "photo": "Photo",
+    "video": "Video",
+    "pdf": "PDF"
+  },
+  "realtime": {
+    "offline": "You're offline. Your message wasn't sent.",
+    "tooFast": "You're sending messages too fast. Please wait a moment."
+  }
+}

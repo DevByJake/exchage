@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "marketplace": "Mercado",
+    "howItWorks": "Cómo funciona",
+    "community": "Comunidad",
+    "trust": "Confianza",
+    "faq": "Preguntas"
+  },
+  "header": {
+    "mainNav": "Principal",
+    "mobileNav": "Móvil",
+    "siteNav": "Navegación del sitio",
+    "appearance": "Apariencia"
+  },
+  "footer": {
+    "groups": {
+      "product": "Producto",
+      "company": "Empresa",
+      "support": "Ayuda",
+      "legal": "Legal"
+    },
+    "links": {
+      "howItWorks": "Cómo funciona",
+      "marketplace": "Mercado",
+      "chains": "Cadenas de intercambio",
+      "trust": "Confianza y seguridad",
+      "about": "Sobre nosotros",
+      "partners": "Socios",
+      "faq": "Preguntas frecuentes",
+      "contact": "Contacto",
+      "terms": "Términos",
+      "privacy": "Privacidad"
+    },
+    "rights": "© {year} {name}. Todos los derechos reservados."
+  },
+  "logoHome": "Inicio de {name}",
+  "tabAway": "Vuelve, tu cadena te espera · {name}",
+  "notFound": {
+    "title": "Esta página aún no existe",
+    "body": "Puede que se haya movido o que todavía la estemos construyendo.",
+    "cta": "Volver al inicio"
+  }
+}

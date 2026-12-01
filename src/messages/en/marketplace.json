@@ -1,0 +1,107 @@
+{
+  "items": {
+    "i1": {
+      "title": "Mirrorless camera",
+      "wants": "Road bicycle"
+    },
+    "i2": {
+      "title": "Over-ear headphones",
+      "wants": "Mechanical keyboard"
+    },
+    "i3": {
+      "title": "Acoustic guitar",
+      "wants": "Film camera"
+    },
+    "i4": {
+      "title": "Running shoes, size 42",
+      "wants": "Football"
+    },
+    "i5": {
+      "title": "Poetry collection",
+      "wants": "Desk lamp"
+    },
+    "i6": {
+      "title": "Game console + controller",
+      "wants": "Smartwatch"
+    },
+    "i7": {
+      "title": "Floor lamp",
+      "wants": "Novels"
+    },
+    "i8": {
+      "title": "Match football",
+      "wants": "Backpack"
+    },
+    "i9": {
+      "title": "Wireless keyboard",
+      "wants": "Headphones"
+    },
+    "i10": {
+      "title": "Portable speaker",
+      "wants": "Guitar strings + capo"
+    },
+    "i11": {
+      "title": "Wooden stool",
+      "wants": "House plant"
+    },
+    "i12": {
+      "title": "Smartwatch",
+      "wants": "Game console"
+    },
+    "i13": {
+      "title": "Succulent in ceramic pot",
+      "wants": "Wooden stool"
+    },
+    "i14": {
+      "title": "Hiking backpack",
+      "wants": "Running shoes"
+    }
+  },
+  "people": {
+    "manik": "Manik",
+    "hossain": "Hossain",
+    "puspita": "Puspita",
+    "rafi": "Rafi",
+    "nusrat": "Nusrat",
+    "tanvir": "Tanvir",
+    "ayesha": "Ayesha",
+    "sabbir": "Sabbir"
+  },
+  "areas": {
+    "manik": "Mirpur, Dhaka",
+    "hossain": "Agrabad, Chattogram",
+    "puspita": "Zindabazar, Sylhet",
+    "rafi": "Dhanmondi, Dhaka",
+    "nusrat": "Sonadanga, Khulna",
+    "tanvir": "Uttara, Dhaka",
+    "ayesha": "Shaheb Bazar, Rajshahi",
+    "sabbir": "Gulshan, Dhaka"
+  },
+  "things": {
+    "camera": "Camera",
+    "guitar": "Guitar",
+    "bicycle": "Bicycle",
+    "headphones": "Headphones",
+    "keyboard": "Keyboard",
+    "smartwatch": "Smartwatch",
+    "console": "Console",
+    "speaker": "Speaker"
+  },
+  "tabs": {
+    "featured": "Featured",
+    "popular": "Popular",
+    "recent": "Recent"
+  },
+  "grid": {
+    "sortLabel": "Sort items",
+    "filterLabel": "Filter by category",
+    "empty": "Nothing here yet",
+    "emptyHint": "Try another category or tab."
+  },
+  "card": {
+    "view": "{title}, view item",
+    "featured": "Featured",
+    "wants": "Wants",
+    "listed": "{days, plural, =0 {Listed today} other {Listed #d ago}}"
+  }
+}

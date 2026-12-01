@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
 
 import { site } from "@/constant/site";
+import siteText from "@/messages/en/site.json";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${site.name}: ${site.tagline}`,
+    name: `${site.name}: ${siteText.tagline}`,
     short_name: site.name,
-    description: site.description,
+    description: siteText.description,
     start_url: "/",
     display: "standalone",
     background_color: "#f5f5f5",

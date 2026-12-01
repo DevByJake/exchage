@@ -3,11 +3,10 @@
 import Image from "next/image";
 import { BrainCog, Check, LoaderCircle } from "lucide-react";
 import { motion } from "motion/react";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
-import { categories } from "@/constant/mock-items";
-import { matchingStep } from "@/constant/onboarding-content";
-import type { OnboardingDraft } from "@/lib/onboarding";
+import { wantText, type OnboardingDraft } from "@/lib/onboarding";
 import { duration, ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { StepTitle } from "../StepTitle";
@@ -16,22 +15,25 @@ const LINE_MS = 950;
 
 /** Short "finding your chain" sequence; auto-advances (MASTER.md §5 step 8). */
 export function MatchingStep({ draft, onDone }: { draft: OnboardingDraft; onDone: () => void }) {
+  const t = useTranslations("onboarding");
+  const ct = useTranslations("common");
   const [done, setDone] = useState(0);
-  const category = categories.find((c) => c.value === draft.wantCategory)?.label.toLowerCase();
-  const wantLabel = draft.wantText.trim() || (category ? `a ${category} item` : "what you want");
+  const category = draft.wantCategory ? ct(`categories.${draft.wantCategory}`) : null;
+  const wantLabel =
+    wantText(draft, t) || (category ? t("matching.wantCategory", { category }) : t("matching.wantFallback"));
   const lines = [
-    matchingStep.lines[0](draft.title || "item"),
-    matchingStep.lines[1](wantLabel),
-    matchingStep.lines[2](),
+    t("matching.scanning", { item: draft.title.trim() || t("matching.itemFallback") }),
+    t("matching.finding", { want: wantLabel }),
+    t("matching.closing"),
   ];
 
   useEffect(() => {
     if (done >= lines.length) {
-      const t = setTimeout(onDone, 500);
-      return () => clearTimeout(t);
+      const timer = setTimeout(onDone, 500);
+      return () => clearTimeout(timer);
     }
-    const t = setTimeout(() => setDone((d) => d + 1), LINE_MS);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setDone((d) => d + 1), LINE_MS);
+    return () => clearTimeout(timer);
   }, [done, lines.length, onDone]);
 
   return (
@@ -39,7 +41,7 @@ export function MatchingStep({ draft, onDone }: { draft: OnboardingDraft; onDone
       <div className="relative">
         <span className="absolute -top-3 -right-3 z-10 flex items-center gap-1 rounded-full border border-border bg-surface px-2.5 py-1 text-label text-text uppercase">
           <BrainCog className="size-3 text-brand" strokeWidth={2} aria-hidden="true" />
-          {matchingStep.badge}
+          {t("matching.badge")}
         </span>
         <div className="relative size-40 overflow-hidden rounded-xl border border-border bg-surface-muted sm:size-48">
           {draft.photo && (
@@ -55,7 +57,7 @@ export function MatchingStep({ draft, onDone }: { draft: OnboardingDraft; onDone
         </div>
       </div>
 
-      <StepTitle className="mt-10">{matchingStep.title}</StepTitle>
+      <StepTitle className="mt-10">{t("matching.title")}</StepTitle>
 
       <ul className="mt-8 w-full space-y-3 text-left" aria-live="polite">
         {lines.map((line, i) => {
@@ -81,7 +83,9 @@ export function MatchingStep({ draft, onDone }: { draft: OnboardingDraft; onDone
                   <LoaderCircle className="size-3.5 animate-spin" strokeWidth={2.5} />
                 ) : null}
               </span>
-              <span className={cn("text-body-strong", isDone || isActive ? "text-text" : "text-text-tertiary")}>{line}</span>
+              <span className={cn("min-w-0 text-body-strong wrap-break-word", isDone || isActive ? "text-text" : "text-text-tertiary")}>
+                {line}
+              </span>
             </motion.li>
           );
         })}

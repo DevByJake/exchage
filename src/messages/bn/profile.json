@@ -1,0 +1,76 @@
+{
+  "page": {
+    "metaTitle": "প্রোফাইল",
+    "eyebrow": "প্রোফাইল",
+    "title": "আপনার প্রোফাইল",
+    "body": "অন্য সদস্যরা এটাই দেখতে পান।",
+    "viewPublic": "পাবলিক প্রোফাইল দেখুন",
+    "ratingsTitle": "আপনার পাওয়া রেটিং"
+  },
+  "form": {
+    "photo": "প্রোফাইল ছবি",
+    "cover": "কভার ছবি",
+    "name": "পুরো নাম",
+    "email": "ইমেইল",
+    "emailHint": "ইমেইল পরিবর্তন করা যায় না।",
+    "phone": "ফোন",
+    "phonePlaceholder": "+8801…",
+    "gender": "লিঙ্গ",
+    "genderNone": "বলতে চাই না",
+    "genders": {
+      "MALE": "পুরুষ",
+      "FEMALE": "নারী"
+    },
+    "dateOfBirth": "জন্মতারিখ",
+    "address": "এলাকা",
+    "addressPlaceholder": "যেমন ধানমন্ডি, ঢাকা",
+    "bio": "পরিচিতি",
+    "bioPlaceholder": "আপনার সম্পর্কে আর কী বিনিময় করতে ভালোবাসেন, এক লাইনে লিখুন।",
+    "save": "প্রোফাইল সংরক্ষণ করুন",
+    "saving": "সংরক্ষণ হচ্ছে",
+    "saved": "প্রোফাইল সংরক্ষিত হয়েছে।",
+    "imageTooBig": "ছবির আকার ৫ MB-এর কম হতে হবে।",
+    "imageType": "JPG, PNG বা WebP ছবি ব্যবহার করুন।"
+  },
+  "validation": {
+    "nameRequired": "আপনার পুরো নাম লিখুন",
+    "nameTooLong": "১০০ অক্ষরের মধ্যে রাখুন",
+    "phoneTooLong": "৩০ অক্ষরের মধ্যে রাখুন",
+    "phoneInvalid": "সঠিক ফোন নম্বর লিখুন",
+    "addressTooLong": "২০০ অক্ষরের মধ্যে রাখুন",
+    "bioTooLong": "৫০০ অক্ষরের মধ্যে রাখুন"
+  },
+  "ratings": {
+    "noneTitle": "এখনো কোনো রেটিং নেই",
+    "noneHint": "বন্ড লিংক সম্পন্ন হলে রেটিং দেখা যাবে।",
+    "count": "{count}টি রেটিং",
+    "forExchange": "{offer} → {want}"
+  },
+  "public": {
+    "metaTitle": "সদস্য",
+    "memberSince": "সদস্য {date} থেকে",
+    "completed": "{count}টি বিনিময় সম্পন্ন",
+    "noRatings": "এখনো কোনো রেটিং নেই",
+    "ratingSummary": "{average} ({count})",
+    "message": "মেসেজ",
+    "report": "রিপোর্ট",
+    "ratingsTitle": "রেটিং",
+    "notFoundTitle": "সদস্যকে পাওয়া যায়নি",
+    "notFoundHint": "প্রোফাইলটি হয়তো মুছে ফেলা হয়েছে।",
+    "isYou": "এটি আপনার পাবলিক প্রোফাইল।"
+  },
+  "report": {
+    "title": "এই সদস্যকে রিপোর্ট করুন",
+    "body": "রিপোর্ট গোপন থাকে। আমাদের টিম প্রতিটি রিপোর্ট দেখে।",
+    "incident": "কী হয়েছিল?",
+    "note": "বিস্তারিত (ঐচ্ছিক)",
+    "submit": "রিপোর্ট পাঠান",
+    "done": "ধন্যবাদ। আমাদের টিম আপনার রিপোর্টটি দেখবে।",
+    "incidents": {
+      "unprofessional": "অপেশাদার আচরণ",
+      "noCollaboration": "সহযোগিতা না করা",
+      "spam": "স্প্যাম",
+      "other": "অন্যান্য"
+    }
+  }
+}

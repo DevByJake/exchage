@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "list": "Enlaces",
+    "detail": "Enlace"
+  },
+  "status": {
+    "Ongoing": "En curso",
+    "Completed": "Completado",
+    "Canceled": "Cancelado"
+  },
+  "list": {
+    "eyebrow": "Enlaces",
+    "title": "Tus enlaces",
+    "body": "Intercambios acordados. Marca tu parte como completada cuando hayas entregado tu objeto.",
+    "tabsLabel": "Filtrar enlaces",
+    "tabs": {
+      "all": "Todos",
+      "Ongoing": "En curso",
+      "Completed": "Completados",
+      "Canceled": "Cancelados"
+    },
+    "search": "Buscar por nombre",
+    "empty": {
+      "title": "Aún no tienes enlaces",
+      "hint": "Abre las coincidencias de una solicitud y crea un enlace para empezar un intercambio."
+    },
+    "progress": "{done, number} de {total, number} completados",
+    "members": "{count, plural, one {# persona} other {# personas}}"
+  },
+  "detail": {
+    "back": "Todos los enlaces",
+    "openChat": "Abrir chat",
+    "markComplete": "Marcar mi parte como completada",
+    "marked": "Has marcado tu parte como completada.",
+    "youMarked": "Has marcado tu parte como completada",
+    "cancel": "Cancelar enlace",
+    "cancelTitle": "¿Cancelar este enlace?",
+    "cancelBody": "Todos recibirán un aviso y sus solicitudes volverán a la búsqueda. El chat seguirá disponible para leer.",
+    "cancelReason": "Motivo (opcional)",
+    "canceled": "Enlace cancelado.",
+    "canceledAt": "Cancelado el {when}",
+    "completedAt": "Completado el {when}",
+    "completion": "Progreso",
+    "chain": "La cadena",
+    "you": "Tú",
+    "done": "Hecho",
+    "gives": "da <b>{offer}</b> → {to}",
+    "toYou": "ti",
+    "receives": "recibe {want}",
+    "rateTitle": "Valora a tus compañeros",
+    "rateBody": "¿Qué tal fue cada intercambio?",
+    "rateLabel": "Valorar a {name}",
+    "rate": "Enviar valoración",
+    "rated": "Gracias por tu valoración.",
+    "notFound": {
+      "title": "Enlace no encontrado",
+      "hint": "Puede que no formes parte de él."
+    }
+  }
+}

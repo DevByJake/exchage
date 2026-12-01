@@ -1,0 +1,40 @@
+{
+  "page": {
+    "metaTitle": "Ajustes",
+    "eyebrow": "Ajustes",
+    "title": "Ajustes",
+    "body": "Contraseña, comentarios y tu cuenta."
+  },
+  "password": {
+    "title": "Cambiar contraseña",
+    "body": "Seguirás con la sesión iniciada en este dispositivo; las demás sesiones se cerrarán.",
+    "current": "Contraseña actual",
+    "currentRequired": "Escribe tu contraseña actual",
+    "next": "Nueva contraseña",
+    "confirm": "Confirma la nueva contraseña",
+    "submit": "Actualizar contraseña",
+    "submitting": "Actualizando",
+    "done": "Contraseña actualizada."
+  },
+  "feedback": {
+    "title": "Enviar comentarios",
+    "body": "Cuéntanos qué funciona y qué no. Lo leemos todo.",
+    "name": "Tu nombre",
+    "defaultName": "Miembro",
+    "message": "Comentarios",
+    "submit": "Enviar comentarios",
+    "submitting": "Enviando",
+    "done": "¡Gracias por tus comentarios!",
+    "required": "Escribe al menos unas palabras"
+  },
+  "danger": {
+    "title": "Eliminar cuenta",
+    "body": "Se eliminan tu perfil y tus solicitudes abiertas. Las solicitudes enlazadas se mantienen para que los enlaces existentes sigan funcionando. No se puede deshacer.",
+    "button": "Eliminar mi cuenta",
+    "confirmTitle": "¿Eliminar tu cuenta?",
+    "confirmBody": "Escribe tu contraseña para confirmar.",
+    "password": "Contraseña",
+    "confirm": "Eliminar cuenta",
+    "done": "Tu cuenta se ha eliminado."
+  }
+}

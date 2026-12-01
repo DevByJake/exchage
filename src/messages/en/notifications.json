@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "title": "Notifications"
+  },
+  "eyebrow": "Notifications",
+  "title": "Notifications",
+  "body": "Matches, bond links and ratings, as they happen.",
+  "markAll": "Mark all as seen",
+  "marked": "All caught up.",
+  "delete": "Delete notification",
+  "unseen": "Unseen",
+  "filtersLabel": "Filter notifications",
+  "filters": {
+    "all": "All",
+    "BOND_MATCH": "Matches",
+    "BOND_LINK_CREATED": "New links",
+    "BOND_LINK_COMPLETED": "Completed",
+    "RATING": "Ratings"
+  },
+  "empty": {
+    "title": "You're all caught up",
+    "hint": "We'll let you know when something happens."
+  }
+}

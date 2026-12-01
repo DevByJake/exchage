@@ -1,0 +1,29 @@
+{
+  "pages": {
+    "about": {
+      "eyebrow": "About",
+      "title": "About exchange-bd",
+      "description": "Why we built a barter platform where AI matches people into exchange chains, and who is behind it."
+    },
+    "partners": {
+      "eyebrow": "Partners",
+      "title": "Our partners",
+      "description": "The hubs, organisations and businesses that help exchange chains run smoothly across Bangladesh."
+    },
+    "terms": {
+      "eyebrow": "Legal",
+      "title": "Terms & conditions",
+      "description": "The rules for using exchange-bd: listings, exchange chains, conduct and liability."
+    },
+    "privacy": {
+      "eyebrow": "Legal",
+      "title": "Privacy policy",
+      "description": "What personal data exchange-bd collects, why, how long we keep it and your rights."
+    }
+  },
+  "empty": {
+    "title": "This page is being written",
+    "hint": "Check back soon, or contact us if you need this information now.",
+    "cta": "Contact us"
+  }
+}

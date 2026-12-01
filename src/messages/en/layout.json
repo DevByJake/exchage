@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "marketplace": "Marketplace",
+    "howItWorks": "How it works",
+    "community": "Community",
+    "trust": "Trust",
+    "faq": "FAQ"
+  },
+  "header": {
+    "mainNav": "Main",
+    "mobileNav": "Mobile",
+    "siteNav": "Site navigation",
+    "appearance": "Appearance"
+  },
+  "footer": {
+    "groups": {
+      "product": "Product",
+      "company": "Company",
+      "support": "Support",
+      "legal": "Legal"
+    },
+    "links": {
+      "howItWorks": "How it works",
+      "marketplace": "Marketplace",
+      "chains": "Exchange chains",
+      "trust": "Trust & safety",
+      "about": "About",
+      "partners": "Partners",
+      "faq": "FAQ",
+      "contact": "Contact",
+      "terms": "Terms",
+      "privacy": "Privacy"
+    },
+    "rights": "© {year} {name}. All rights reserved."
+  },
+  "logoHome": "{name} home",
+  "tabAway": "Come back, your chain is waiting · {name}",
+  "notFound": {
+    "title": "This page isn't here yet",
+    "body": "It may have moved, or it's still being built.",
+    "cta": "Back to home"
+  }
+}

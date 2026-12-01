@@ -1,16 +1,16 @@
-import Link from "next/link";
 import { ArrowRight, BrainCog } from "lucide-react";
+import { useTranslations } from "next-intl";
 
+import { StartLink } from "@/components/auth/StartLink";
 import { Container } from "@/components/layout/Container";
 import { BlueprintCanvas } from "@/components/shared/blueprint/BlueprintCanvas";
 import { TechChip } from "@/components/shared/blueprint/TechChip";
 import { Reveal } from "@/components/shared/Reveal";
 import { Button } from "@/components/ui/button";
-import { finalCta } from "@/constant/home-content";
-import { authLinks } from "@/constant/navigation";
 
 /** Dark blueprint panel (MASTER.md §5 #10). `dark` flips tokens so the primary button turns light. */
 export function FinalCTA() {
+  const t = useTranslations("home.finalCta");
   return (
     <section aria-labelledby="cta-title" className="pt-20 md:pt-28">
       <Container>
@@ -26,23 +26,23 @@ export function FinalCTA() {
             <div className="flex flex-wrap items-center gap-3">
               <TechChip>
                 <BrainCog className="size-3 text-brand" strokeWidth={2} />
-                {finalCta.chip}
+                {t("chip")}
               </TechChip>
-              <span className="font-mono text-micro text-text-tertiary uppercase">{finalCta.label}</span>
+              <span className="font-mono text-micro text-text-tertiary uppercase">{t("label")}</span>
             </div>
 
             <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
               <div>
                 <h2 id="cta-title" className="max-w-3xl text-display text-balance text-text">
-                  {finalCta.title}
+                  {t("title")}
                 </h2>
-                <p className="mt-5 max-w-md text-body text-text-secondary">{finalCta.body}</p>
+                <p className="mt-5 max-w-md text-body text-text-secondary">{t("body")}</p>
               </div>
               <Button asChild className="w-full sm:w-auto">
-                <Link href={authLinks.signup}>
-                  {finalCta.cta}
+                <StartLink>
+                  {t("cta")}
                   <ArrowRight strokeWidth={1.75} />
-                </Link>
+                </StartLink>
               </Button>
             </div>
           </BlueprintCanvas>

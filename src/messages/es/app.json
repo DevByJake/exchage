@@ -1,0 +1,26 @@
+{
+  "nav": {
+    "dashboard": "Panel",
+    "requests": "Solicitudes",
+    "bonds": "Enlaces",
+    "messages": "Mensajes",
+    "notifications": "Notificaciones",
+    "saved": "Guardados",
+    "profile": "Perfil",
+    "settings": "Ajustes"
+  },
+  "account": {
+    "openMenu": "Abrir menú de la cuenta",
+    "dashboard": "Panel",
+    "logout": "Cerrar sesión",
+    "loggedOut": "Has cerrado sesión."
+  },
+  "shell": {
+    "navigation": "Navegación de la aplicación",
+    "newCount": "({count, number} nuevos)"
+  },
+  "bell": {
+    "label": "Notificaciones",
+    "labelUnseen": "Notificaciones, {count, number} sin ver"
+  }
+}

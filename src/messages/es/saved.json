@@ -1,0 +1,38 @@
+{
+  "page": {
+    "metaTitle": "Guardados",
+    "eyebrow": "Guardados",
+    "title": "Pares guardados",
+    "body": "Ideas de lo que ofreces y buscas para convertirlas en solicitudes más tarde."
+  },
+  "form": {
+    "add": "Guardar par",
+    "adding": "Guardando",
+    "offer": "Ofrezco",
+    "want": "Busco",
+    "tag": "Etiqueta",
+    "tagPlaceholder": "p. ej., música",
+    "required": "Obligatorio"
+  },
+  "search": "Buscar en guardados",
+  "list": {
+    "for": "por",
+    "edit": "Editar {name}",
+    "delete": "Eliminar {name}"
+  },
+  "edit": {
+    "title": "Editar par guardado",
+    "save": "Guardar cambios"
+  },
+  "delete": {
+    "title": "¿Eliminar este par guardado?",
+    "body": "No se puede deshacer.",
+    "confirm": "Eliminar",
+    "done": "Par guardado eliminado."
+  },
+  "savedToast": "Guardado.",
+  "empty": {
+    "title": "Aún no has guardado nada",
+    "hint": "Guarda un par de ofrezco/busco para usarlo después."
+  }
+}

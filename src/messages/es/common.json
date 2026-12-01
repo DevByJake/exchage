@@ -1,0 +1,89 @@
+{
+  "actions": {
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "retry": "Reintentar",
+    "loadMore": "Cargar más",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "back": "Atrás",
+    "save": "Guardar",
+    "remove": "Quitar"
+  },
+  "states": {
+    "loading": "Cargando",
+    "errorTitle": "Algo salió mal"
+  },
+  "errors": {
+    "offline": "No podemos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
+    "timeout": "El servidor tardó demasiado en responder. Inténtalo de nuevo.",
+    "unavailable": "El servicio está ocupado en este momento. Inténtalo de nuevo en un minuto.",
+    "rateLimitedFor": "Demasiados intentos. Espera {seconds, plural, one {# segundo} other {# segundos}} e inténtalo de nuevo.",
+    "rateLimited": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
+    "fallback": "Algo salió mal. Inténtalo de nuevo."
+  },
+  "pagination": {
+    "label": "Paginación",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "pageOf": "Página {page} de {total}"
+  },
+  "time": {
+    "justNow": "justo ahora"
+  },
+  "distance": {
+    "under1": "a menos de 1 km",
+    "away": "a {km} km"
+  },
+  "rating": {
+    "outOf5": "{value} de 5",
+    "stars": "{count, plural, one {# estrella} other {# estrellas}}"
+  },
+  "theme": {
+    "label": "Apariencia",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro"
+  },
+  "language": {
+    "label": "Idioma",
+    "change": "Cambiar idioma"
+  },
+  "nav": {
+    "app": "Aplicación",
+    "skipToContent": "Saltar al contenido"
+  },
+  "categories": {
+    "all": "Todo",
+    "electronics": "Electrónica",
+    "books": "Libros",
+    "sports": "Deportes",
+    "music": "Música",
+    "home": "Hogar"
+  },
+  "hubs": {
+    "dhaka": {
+      "label": "Daca",
+      "areas": "Mirpur, Dhanmondi, Gulshan, Uttara"
+    },
+    "chattogram": {
+      "label": "Chittagong",
+      "areas": "Agrabad, GEC, Nasirabad"
+    },
+    "sylhet": {
+      "label": "Sylhet",
+      "areas": "Zindabazar, Amberkhana"
+    },
+    "khulna": {
+      "label": "Khulna",
+      "areas": "Sonadanga, Boyra"
+    },
+    "rajshahi": {
+      "label": "Rajshahi",
+      "areas": "Shaheb Bazar, Uposhohor"
+    }
+  },
+  "chain": {
+    "complete": "Intercambio completado"
+  }
+}

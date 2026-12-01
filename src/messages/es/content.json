@@ -1,0 +1,29 @@
+{
+  "pages": {
+    "about": {
+      "eyebrow": "Sobre nosotros",
+      "title": "Sobre exchange-bd",
+      "description": "Por qué creamos una plataforma de trueque en la que la IA une a personas en cadenas de intercambio, y quién está detrás."
+    },
+    "partners": {
+      "eyebrow": "Socios",
+      "title": "Nuestros socios",
+      "description": "Los puntos de encuentro, organizaciones y negocios que ayudan a que las cadenas de intercambio funcionen en todo Bangladés."
+    },
+    "terms": {
+      "eyebrow": "Legal",
+      "title": "Términos y condiciones",
+      "description": "Las reglas para usar exchange-bd: anuncios, cadenas de intercambio, conducta y responsabilidad."
+    },
+    "privacy": {
+      "eyebrow": "Legal",
+      "title": "Política de privacidad",
+      "description": "Qué datos personales recoge exchange-bd, para qué, cuánto tiempo los guardamos y cuáles son tus derechos."
+    }
+  },
+  "empty": {
+    "title": "Estamos escribiendo esta página",
+    "hint": "Vuelve pronto o contáctanos si necesitas esta información ahora.",
+    "cta": "Contáctanos"
+  }
+}

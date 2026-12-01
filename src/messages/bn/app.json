@@ -1,0 +1,26 @@
+{
+  "nav": {
+    "dashboard": "ড্যাশবোর্ড",
+    "requests": "অনুরোধ",
+    "bonds": "বন্ড লিংক",
+    "messages": "মেসেজ",
+    "notifications": "নোটিফিকেশন",
+    "saved": "সংরক্ষিত",
+    "profile": "প্রোফাইল",
+    "settings": "সেটিংস"
+  },
+  "account": {
+    "openMenu": "অ্যাকাউন্ট মেনু খুলুন",
+    "dashboard": "ড্যাশবোর্ড",
+    "logout": "লগ আউট",
+    "loggedOut": "আপনি লগ আউট করেছেন।"
+  },
+  "shell": {
+    "navigation": "অ্যাপ নেভিগেশন",
+    "newCount": "({count, number}টি নতুন)"
+  },
+  "bell": {
+    "label": "নোটিফিকেশন",
+    "labelUnseen": "নোটিফিকেশন, {count, number}টি দেখা হয়নি"
+  }
+}

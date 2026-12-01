@@ -1,0 +1,107 @@
+{
+  "items": {
+    "i1": {
+      "title": "Cámara sin espejo",
+      "wants": "Bicicleta de carretera"
+    },
+    "i2": {
+      "title": "Auriculares de diadema",
+      "wants": "Teclado mecánico"
+    },
+    "i3": {
+      "title": "Guitarra acústica",
+      "wants": "Cámara analógica"
+    },
+    "i4": {
+      "title": "Zapatillas de running, talla 42",
+      "wants": "Balón de fútbol"
+    },
+    "i5": {
+      "title": "Libro de poesía",
+      "wants": "Lámpara de escritorio"
+    },
+    "i6": {
+      "title": "Consola + mando",
+      "wants": "Reloj inteligente"
+    },
+    "i7": {
+      "title": "Lámpara de pie",
+      "wants": "Novelas"
+    },
+    "i8": {
+      "title": "Balón de fútbol de partido",
+      "wants": "Mochila"
+    },
+    "i9": {
+      "title": "Teclado inalámbrico",
+      "wants": "Auriculares"
+    },
+    "i10": {
+      "title": "Altavoz portátil",
+      "wants": "Cuerdas de guitarra + cejilla"
+    },
+    "i11": {
+      "title": "Taburete de madera",
+      "wants": "Planta de interior"
+    },
+    "i12": {
+      "title": "Reloj inteligente",
+      "wants": "Consola de videojuegos"
+    },
+    "i13": {
+      "title": "Suculenta en maceta de cerámica",
+      "wants": "Taburete de madera"
+    },
+    "i14": {
+      "title": "Mochila de senderismo",
+      "wants": "Zapatillas de running"
+    }
+  },
+  "people": {
+    "manik": "Manik",
+    "hossain": "Hossain",
+    "puspita": "Puspita",
+    "rafi": "Rafi",
+    "nusrat": "Nusrat",
+    "tanvir": "Tanvir",
+    "ayesha": "Ayesha",
+    "sabbir": "Sabbir"
+  },
+  "areas": {
+    "manik": "Mirpur, Daca",
+    "hossain": "Agrabad, Chittagong",
+    "puspita": "Zindabazar, Sylhet",
+    "rafi": "Dhanmondi, Daca",
+    "nusrat": "Sonadanga, Khulna",
+    "tanvir": "Uttara, Daca",
+    "ayesha": "Shaheb Bazar, Rajshahi",
+    "sabbir": "Gulshan, Daca"
+  },
+  "things": {
+    "camera": "Cámara",
+    "guitar": "Guitarra",
+    "bicycle": "Bicicleta",
+    "headphones": "Auriculares",
+    "keyboard": "Teclado",
+    "smartwatch": "Reloj inteligente",
+    "console": "Consola",
+    "speaker": "Altavoz"
+  },
+  "tabs": {
+    "featured": "Destacados",
+    "popular": "Populares",
+    "recent": "Recientes"
+  },
+  "grid": {
+    "sortLabel": "Ordenar objetos",
+    "filterLabel": "Filtrar por categoría",
+    "empty": "Aún no hay nada aquí",
+    "emptyHint": "Prueba otra categoría o pestaña."
+  },
+  "card": {
+    "view": "{title}, ver objeto",
+    "featured": "Destacado",
+    "wants": "Quiere",
+    "listed": "{days, plural, =0 {Publicado hoy} one {Hace # día} other {Hace # días}}"
+  }
+}

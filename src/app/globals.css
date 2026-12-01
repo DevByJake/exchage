@@ -112,9 +112,9 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-geist), var(--font-bengali), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-geist), var(--font-bengali), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), var(--font-bengali), ui-monospace, SFMono-Regular, monospace;
 
   --radius-sm: 6px;
   --radius-md: 12px;
@@ -236,4 +236,99 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* Sanitised admin HTML on /about, /terms, /privacy, /partners (MASTER.md §5c Public content pages). */
+@layer components {
+  .prose-content {
+    @apply max-w-[68ch] text-body text-text-secondary;
+
+    & > * + * {
+      @apply mt-5;
+    }
+    & h2 {
+      @apply mt-12 text-title2 text-text;
+    }
+    & h3 {
+      @apply mt-9 text-title3 text-text;
+    }
+    & h4 {
+      @apply mt-7 text-body-strong text-text;
+    }
+    & strong,
+    & b {
+      @apply font-semibold text-text;
+    }
+    & a {
+      @apply text-brand underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-brand;
+    }
+    & ul {
+      @apply list-disc space-y-2 pl-6;
+    }
+    & ol {
+      @apply list-decimal space-y-2 pl-6;
+    }
+    & li::marker {
+      @apply text-text-tertiary;
+    }
+    & blockquote {
+      @apply border-l-2 border-border-strong pl-5 text-text;
+    }
+    & hr {
+      @apply my-10 border-border;
+    }
+    & table {
+      @apply w-full border-collapse text-subhead;
+    }
+    & th,
+    & td {
+      @apply border border-border px-3 py-2 text-left align-top;
+    }
+    & th {
+      @apply bg-surface-muted font-semibold text-text;
+    }
+  }
+}
+
+/*
+ * Bolted cards (MASTER.md §2 Blueprint system): four corner "bolt" dots, the
+ * TechChip mark at card scale. Drawn in ::after above the content so they show
+ * on photos too. The element must already be positioned (relative/absolute).
+ */
+@utility bolts {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: var(--bolt-inset, 10px);
+    pointer-events: none;
+    --bolt: radial-gradient(circle, var(--text) 1.5px, transparent 2px);
+    background:
+      var(--bolt) left top / 4px 4px no-repeat,
+      var(--bolt) right top / 4px 4px no-repeat,
+      var(--bolt) left bottom / 4px 4px no-repeat,
+      var(--bolt) right bottom / 4px 4px no-repeat;
+  }
+}
+
+@utility bolts-sm {
+  --bolt-inset: 6px;
+}
+
+/*
+ * Bangla (MASTER.md §4d): Bengali script has tall vowel signs and conjuncts, so
+ * tight display line-heights clip it, and negative tracking breaks ligatures.
+ * Uppercase has no meaning in Bengali (the mono "label" style keeps its size).
+ */
+/* Unlayered on purpose: must beat the type utilities' line-height and tracking. */
+:lang(bn) {
+  letter-spacing: normal;
+}
+:lang(bn) :is(.text-hero, .text-display, .text-headline) {
+  line-height: 1.25;
+}
+:lang(bn) :is(.text-title1, .text-title2, .text-title3) {
+  line-height: 1.4;
+}
+:lang(bn) :is(.text-body, .text-body-strong, .text-callout, .text-subhead, .text-subhead-strong) {
+  line-height: 1.65;
 }
