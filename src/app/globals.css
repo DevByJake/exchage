@@ -53,7 +53,6 @@
   --scrim: rgba(0, 0, 0, 0.6);
 }
 
-/* shadcn variable mapping (MASTER.md §2) */
 :root,
 .dark {
   --foreground: var(--text);
